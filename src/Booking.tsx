@@ -4,6 +4,7 @@ import {route,address,crew,media,services,workFile} from './catalog'
 import {smoothScroll} from './smoothScroll'
 import {useBookingMotion} from './bookingMotion'
 import {dayMs,offer,shopNow,slots,time} from './demoSlots'
+import {submitBooking} from './bookingApi'
 
 type Selection={service?:number,barber?:string}
 const Open=createContext<(choice:Selection)=>void>(()=>{})
@@ -34,6 +35,7 @@ function Booking({initial,logo,music,dismiss}:{music:ReactNode,initial:Selection
   const [minute,setMinute]=useState(-1)
   const [contact,edit]=useState({name:'',phone:'',email:''})
   const [error,warn]=useState('')
+  const [sending,setSending]=useState(false)
   const person=crew.find(b=>b.id===id)
   const item=person?offer(svc,id):null
   const avail=slots(day,id,svc,now)
@@ -163,18 +165,27 @@ function Booking({initial,logo,music,dismiss}:{music:ReactNode,initial:Selection
                   <button aria-label="Időpont módosítása" onClick={()=>go(2)}><Pencil size={16}/></button>
                 </div>
               </div>
-                <form method="dialog" onSubmit={e=>{
+                <form method="dialog" onSubmit={async e=>{
                   e.preventDefault()
                   const fresh=shopNow()
                   if(!slots(day,id,svc,fresh).includes(minute)){
                     setNow(fresh);chooseDay(Math.max(day,fresh.day));warn('Az időpont már nem elérhető. Válassz másikat.');go(2);return
                   }
-                  edit({name:'',phone:'',email:''});go(4)
+                  setSending(true);warn('')
+                  try{
+                    await submitBooking({service:svc,barber:id,
+                      date:new Date(day).toISOString().slice(0,10),minute,
+                      name:contact.name,phone:contact.phone,email:contact.email})
+                    edit({name:'',phone:'',email:''});go(4)
+                  }catch(err){
+                    warn(err instanceof Error?err.message:'Hiba történt a foglaláskor. Próbáld újra.')
+                  }finally{setSending(false)}
                 }}>
                   <label>Teljes név<input required autoComplete="name" placeholder="Kiss Ádám" maxLength={100} pattern=".*\S.*" value={contact.name} onChange={e=>edit({...contact,name:e.target.value})}/></label>
                   <label>Telefonszám<input required type="tel" autoComplete="tel" placeholder="+36 30 123 4567" pattern="[+]?([ ]*[0-9]){8,15}" value={contact.phone} onChange={e=>edit({...contact,phone:e.target.value})}/></label>
                   <label>E-mail-cím<input required type="email" autoComplete="email" placeholder="adam@pelda.hu" value={contact.email} onChange={e=>edit({...contact,email:e.target.value})}/></label>
-                  <button className="resSubmit"><span>Lefoglalom</span><ArrowRight size={20}/></button>
+                  {!!error&&<p role="alert">{error}</p>}
+                  <button className="resSubmit" disabled={sending}><span>{sending?'Foglalás...':'Lefoglalom'}</span><ArrowRight size={20}/></button>
                 </form>
             </>}
           </div>
