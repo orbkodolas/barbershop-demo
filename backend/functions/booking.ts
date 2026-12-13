@@ -89,7 +89,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;
 const time = (m: number) => [Math.floor(m / 60), m % 60].map(n => String(n).padStart(2, '0')).join(':')
 
 async function sendConfirmation(b: {
-  name: string; email: string; barberName: string; serviceTitle: string
+  name: string; email: string; barberId: string; barberName: string; serviceTitle: string
   date: string; minute: number; minutes: number; price: number
 }): Promise<string> {
   const brevoKey = process.env.BREVO_API_KEY
@@ -101,41 +101,93 @@ async function sendConfirmation(b: {
   const dateHu = new Date(b.date + 'T00:00:00Z').toLocaleDateString('hu-HU', {
     year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC',
   })
+  // Email design mirrors the live site: ink #101010, paper #f0f0ee, Oswald-style
+  // uppercase headings, hero photo, marquee tape and the white appointment ticket.
+  // The logo is the site's exact SVG (public/icon/logo.svg) rendered to PNG
+  // (public/icon/logo-email.png), because Gmail and Outlook block SVG in email.
+  const site = 'https://orbkodolas.github.io/iconbarbershop'
+  const logoPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/backend-neon-booking/public/icon/logo-email.png'
+  const head = "'Oswald','Arial Narrow',Impact,Arial,sans-serif"
+  const body = "'Manrope',Arial,Helvetica,sans-serif"
   const html = `<!doctype html>
-<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#0a0a0a">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0a0a0a;padding:24px 12px">
-<tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#141414;border:1px solid #2b2b2b;border-radius:16px;overflow:hidden;font-family:Arial,Helvetica,sans-serif">
-<tr><td style="padding:36px 32px 8px;text-align:center">
-<div style="font-size:44px;font-weight:900;letter-spacing:10px;color:#f5f5f5;line-height:1">ICON</div>
-<div style="margin-top:8px;font-size:11px;letter-spacing:4px;color:#9a9a9a">MALE HAIRDRESSING &amp; BARBERING</div>
-<div style="margin:22px auto 0;width:56px;height:3px;background:linear-gradient(90deg,#555,#e8e8e8,#555);border-radius:2px"></div>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light"><title>ICON Booking Demo</title></head>
+<body style="margin:0;padding:0;background:#101010">
+<div style="display:none;max-height:0;overflow:hidden">DEMÓ foglalás visszaigazolás, ${esc(b.serviceTitle)}, ${dateHu} ${time(b.minute)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#101010">
+<tr><td align="center" style="padding:0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#101010;font-family:${body}">
+
+<!-- HERO, like the site hero: studio photo, dark gradient, big logo -->
+<tr><td background="${site}/icon/studio.jpg" bgcolor="#101010" style="background-image:linear-gradient(90deg,rgba(10,10,10,.94),rgba(10,10,10,.72) 42%,rgba(10,10,10,.08)),url('${site}/icon/studio.jpg');background-size:cover;background-position:center 54%;padding:26px 34px 40px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td style="font-size:10px;font-weight:800;letter-spacing:3px;color:#ffffff">&#8212;&nbsp;&nbsp;OROSH&Aacute;ZA</td>
+<td align="right"><span style="display:inline-block;padding:7px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(13,13,13,.45);font-size:10px;font-weight:800;letter-spacing:3px;color:#ffffff">DEM&Oacute; FOGLAL&Aacute;S</span></td>
+</tr>
+</table>
+<div style="margin-top:64px;width:330px;max-width:88%">
+<img src="${logoPng}" width="330" alt="ICON" style="display:block;width:100%;max-width:330px;height:auto;border:0;color:#ffffff;font-family:${head};font-size:64px;font-weight:700;letter-spacing:6px">
+<div style="margin-top:10px;font-size:15px;font-weight:700;letter-spacing:12px;color:#ffffff;text-transform:uppercase">Barber&nbsp;Shop</div>
+</div>
+<div style="margin-top:34px;font-size:11px;font-weight:700;letter-spacing:3px;color:#d8d8d8">MALE HAIRDRESSING &amp; BARBERING</div>
 </td></tr>
-<tr><td style="padding:20px 32px 0;text-align:center">
-<div style="display:inline-block;padding:6px 14px;border:1px solid #4a4a4a;border-radius:999px;font-size:11px;letter-spacing:3px;color:#d8d8d8">DEMÓ FOGLALÁS</div>
-<h1 style="margin:18px 0 6px;font-size:26px;line-height:1.25;color:#ffffff">Szia ${esc(b.name)}!</h1>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#bdbdbd">Az időpontodat lefoglaltuk.<br><strong style="color:#ffffff">Ez demó foglalás, valós időpont nem jött létre.</strong></p>
+
+<!-- TAPE, like the site marquee -->
+<tr><td style="background:#181818;border-top:1px solid #ffffff2e;border-bottom:1px solid #ffffff2e;padding:14px 34px;font-family:${head};font-size:30px;font-weight:550;letter-spacing:-1px;color:#cccccc;text-transform:uppercase;white-space:nowrap;overflow:hidden">Mid Fade &#10035; Buzz Cut &#10035; Modern Mullet</td></tr>
+
+<!-- PAPER section, like the price list section -->
+<tr><td style="background:#f0f0ee;padding:42px 34px 8px;color:#101010">
+<div style="font-size:11px;font-weight:800;letter-spacing:3px;color:#101010">&#8212;&nbsp;&nbsp;VISSZAIGAZOL&Aacute;S</div>
+<h1 style="margin:14px 0 10px;font-family:${head};font-size:56px;line-height:1.02;font-weight:550;letter-spacing:-2px;text-transform:uppercase;color:#101010">Lefoglalva.</h1>
+<p style="margin:0;font-size:16px;line-height:1.65;color:#585858">Szia ${esc(b.name)}! Az id&#337;pontodat lefoglaltuk.<br><strong style="color:#101010">Ez dem&oacute; foglal&aacute;s, val&oacute;s id&#337;pont nem j&ouml;tt l&eacute;tre.</strong></p>
 </td></tr>
-<tr><td style="padding:24px 32px 8px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1d1d1d;border:1px solid #333;border-radius:12px">
-<tr><td style="padding:18px 20px 6px;font-size:11px;letter-spacing:3px;color:#8f8f8f">SZOLGÁLTATÁS</td></tr>
-<tr><td style="padding:0 20px 14px;font-size:19px;font-weight:bold;color:#ffffff">${esc(b.serviceTitle)}</td></tr>
-<tr><td style="padding:0 20px"><div style="height:1px;background:#333"></div></td></tr>
-<tr><td style="padding:14px 20px 0">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;color:#e6e6e6">
-<tr><td style="padding:5px 0;color:#9a9a9a">Borbély</td><td align="right" style="padding:5px 0;font-weight:bold">${esc(b.barberName)}</td></tr>
-<tr><td style="padding:5px 0;color:#9a9a9a">Dátum</td><td align="right" style="padding:5px 0;font-weight:bold">${dateHu}</td></tr>
-<tr><td style="padding:5px 0;color:#9a9a9a">Időpont</td><td align="right" style="padding:5px 0;font-weight:bold">${time(b.minute)} – ${time(b.minute + b.minutes)}</td></tr>
-<tr><td style="padding:5px 0 14px;color:#9a9a9a">Ár</td><td align="right" style="padding:5px 0 14px;font-size:18px;font-weight:bold;color:#ffffff">${b.price.toLocaleString('hu-HU')} Ft</td></tr>
-</table></td></tr>
+
+<!-- TICKET, like the appointment card in the booking dialog -->
+<tr><td style="background:#f0f0ee;padding:24px 34px 40px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:18px;overflow:hidden">
+<tr><td style="background:#151515;padding:24px 26px;color:#ffffff">
+<div style="font-size:14px;font-weight:650;color:#ffffff">${dateHu}</div>
+<div style="font-family:${head};font-size:52px;line-height:1.12;font-weight:550;letter-spacing:-2px;color:#ffffff">${time(b.minute)}<span style="color:#999999">&nbsp;&ndash;&nbsp;</span>${time(b.minute + b.minutes)}</div>
+<div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#d4d4d4">${esc(b.serviceTitle)} &middot; ${b.minutes} perc</div>
+</td></tr>
+<tr><td style="padding:20px 26px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td width="74" valign="middle"><img src="${site}/icon/${b.barberId}0.png" width="74" height="74" alt="${esc(b.barberName)}" style="display:block;width:74px;height:74px;border-radius:50%;object-fit:cover;border:0;background:#222222"></td>
+<td valign="middle" style="padding-left:16px">
+<div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8a8a8a">Borb&eacute;lyod</div>
+<div style="font-family:${head};font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-1px;text-transform:uppercase;color:#101010">${esc(b.barberName)}</div>
+</td>
+</tr>
 </table>
 </td></tr>
-<tr><td style="padding:16px 32px 32px;text-align:center">
-<p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#bdbdbd">5900 Orosháza, Kossuth Lajos utca 28.</p>
-<p style="margin:0;font-size:15px;color:#ffffff">Várunk szeretettel!<br><strong style="letter-spacing:2px">ICON BARBER SHOP</strong></p>
-<p style="margin:18px 0 0;font-size:11px;letter-spacing:2px;color:#777">ICON BOOKING DEMO</p>
+<tr><td style="padding:0 26px"><div style="border-top:1px dashed #00000033"></div></td></tr>
+<tr><td style="padding:18px 26px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;color:#101010">
+<tr><td style="font-weight:700">Szolg&aacute;ltat&aacute;s</td><td align="right" style="font-weight:800">${esc(b.serviceTitle)}</td></tr>
+</table>
 </td></tr>
+<tr><td style="padding:0 26px"><div style="border-top:1px dashed #00000033"></div></td></tr>
+<tr><td style="padding:18px 26px 22px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;color:#101010">
+<tr><td style="font-weight:700">&Aacute;r</td><td align="right" style="font-family:${head};font-size:26px;font-weight:550;letter-spacing:-1px">${b.price.toLocaleString('hu-HU')} Ft</td></tr>
+</table>
+</td></tr>
+</table>
+<div style="margin-top:22px;text-align:center">
+<a href="${site}/" style="display:inline-block;background:#101010;color:#ffffff;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:-.3px;border-radius:999px;padding:16px 46px">Weboldal megnyit&aacute;sa&nbsp;&nbsp;&#8599;</a>
+</div>
+</td></tr>
+
+<!-- FOOTER, like the site bottom bar -->
+<tr><td style="background:#101010;padding:34px;border-top:1px solid #ffffff2e">
+<img src="${logoPng}" width="120" alt="ICON" style="display:block;width:120px;height:auto;border:0;color:#ffffff;font-family:${head};font-size:26px;font-weight:700;letter-spacing:3px">
+<div style="margin-top:8px;font-size:9px;font-weight:700;letter-spacing:5px;color:#ffffff;text-transform:uppercase">Barber Shop</div>
+<p style="margin:22px 0 4px;font-size:14px;line-height:1.6;color:#cccccc">5900 Orosh&aacute;za, Kossuth Lajos utca 28.<br>+36 30 388 3128</p>
+<p style="margin:14px 0 0;font-size:11px;font-weight:700;letter-spacing:3px;color:#777777">ICON BOOKING DEMO &middot; DEM&Oacute; LEV&Eacute;L</p>
+</td></tr>
+
 </table>
 </td></tr></table>
 </body></html>`
@@ -215,7 +267,7 @@ async function createBooking(req: Request) {
 
   const emailStatus = await sendConfirmation({
     name: String(name).trim(), email: String(email).trim(),
-    barberName: BARBERS[barber], serviceTitle: item.title,
+    barberId: barber, barberName: BARBERS[barber], serviceTitle: item.title,
     date, minute, minutes: item.minutes, price: item.price,
   }).catch(() => 'failed')
   await pool.query('UPDATE bookings SET email_status=$1 WHERE id=$2', [emailStatus, row.id])
