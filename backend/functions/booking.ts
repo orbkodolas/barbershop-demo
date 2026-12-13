@@ -8,10 +8,10 @@ const {Pool} = pg
 const pool = new Pool({connectionString: process.env.DATABASE_URL})
 
 const BARBERS: Record<string, string> = {
-  barber1: 'Ádám',
-  barber2: 'Bence',
-  barber3: 'Dániel',
-  barber4: 'Marcell',
+  barber1: 'Dávid',
+  barber2: 'Zoli',
+  barber3: 'Dénes',
+  barber4: 'Krisz',
 }
 // Mirrors src/demoSlots.ts offers: [minutes, priceHuf]
 const SERVICES: Array<[string, number, number]> = [
