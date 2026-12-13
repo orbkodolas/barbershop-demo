@@ -1,0 +1,25 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+.env*
+!.env.example
+*.pem
+*.key
+.DS_Store
+
+# Local research, old versions, and media production files
+/research/
+/screenshots/
+/videos/
+/public/assets/
+/src-v*/
+/src-monochrome/
+/index-v*.html
+/ICON-Oroshaza-demo.html
+/ARculat-es-forrasok.md
+/BEMUTATO.md
+/JAVITASOK.md
+/shoot*.mjs
+/check*.mjs
+/soundtrack.sh
