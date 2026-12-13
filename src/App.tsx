@@ -345,7 +345,7 @@ export default function App(){
     const context=gsap.context(()=>{
       gsap.to('.scene',{yPercent:16,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})
       gsap.utils.toArray<HTMLElement>('.rise').forEach(el=>gsap.from(el,{y:32,opacity:0,duration:.72,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 96%',once:true}}))
-      gsap.fromTo('.studio img',{yPercent:-7},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.studio',scrub:true}})
+      gsap.fromTo('.studio img',{yPercent:4},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.studio',scrub:true}})
       document.querySelectorAll<HTMLElement>('[data-count]').forEach(el=>{
         const target=Number(el.dataset.count),state={n:0}
         gsap.to(state,{n:target,duration:1.55,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 94%',once:true},

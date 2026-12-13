@@ -133,7 +133,7 @@ dialog::backdrop{background:#090909ee;backdrop-filter:blur(12px)}
 .close{top:12px}
 .contact{grid-template-columns:1fr 1fr;gap:10%;align-items:center}
 .studio{height:100%;overflow:hidden;position:relative}
-.studio img{position:absolute;height:112%}
+.studio img{position:absolute;bottom:0;height:112%;object-position:center bottom}
 .contact h2{margin-bottom:20px}.address{font-size:17px;font-weight:550}
 .hours{margin:40px 0 28px}.hours h3{font:750 18px 'Manrope Variable',sans-serif;letter-spacing:0;text-transform:none;margin-bottom:16px}
 .hours div,.contactLinks{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;font-size:15px}
