@@ -103,11 +103,9 @@ p{color:#585858;max-width:330px;font-size:16px;line-height:1.75}
 .stats span{justify-content:center;color:#bbb;margin-top:18px}
 .crew{display:grid;grid-template-columns:repeat(4,1fr);gap:1.55vw}
 .portrait{aspect-ratio:4/5;overflow:hidden;position:relative;display:block;background:#222}
-.portrait img{width:100%;height:100%;object-fit:cover;transform:scale(1.32);filter:saturate(.54) contrast(1.05);transition:transform .65s,filter .55s}
-.barber2 img{transform:scale(1.68);transform-origin:50% 35%}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 0;filter:saturate(.54) contrast(1.05);transition:transform .65s,filter .55s}
 .portrait span,.close{position:absolute;right:14px;bottom:14px;background:#0007;backdrop-filter:blur(15px);border:1px solid #ffffff62;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
-@media(hover:hover){.portrait:hover img{transform:scale(1.42);filter:none}}
-@media(hover:hover){.barber2:hover img{transform:scale(1.77)}}
+@media(hover:hover){.portrait:hover img{transform:scale(1.05);filter:none}}
 .role{color:#b4b4b4;margin:25px 0 9px}
 h3{font-size:clamp(38px,3.8vw,64px);font-weight:500}
 .score{gap:6px;margin:17px 0 23px;font-size:14px}
@@ -220,7 +218,6 @@ dialog::backdrop{background:#090909ee;backdrop-filter:blur(12px)}
   .pricegrid,.contact{display:flex;flex-direction:column;align-items:stretch;gap:40px}
   .pricegrid .book{display:none}.pricegrid p{max-width:500px;font-size:15px}
   .crew{grid-template-columns:1fr 1fr;gap:44px 18px}.portrait{aspect-ratio:1/1}
-  .portrait img{transform:scale(1.49)}.barber2 img{transform:scale(1.72)}
   .studio{height:55svh;min-height:320px}
   .rail button{width:39vw}.arrows{display:none!important}.rail{gap:14px}
   h2{margin-bottom:26px}.contactLinks{flex-direction:row}
@@ -276,11 +273,6 @@ dialog::backdrop{background:#090909ee;backdrop-filter:blur(12px)}
 .viewer img{touch-action:pan-y pinch-zoom}
 @media(min-width:851px){
   .portrait{aspect-ratio:1/1.12}
-  .portrait:not(.barber2) img{transform:scale(1.46);transform-origin:50% 43%}
-  .portrait:not(.barber2):hover img{transform:scale(1.53)}
-}
-@media(max-width:850px){
-  .portrait:not(.barber2) img{transform-origin:50% 42%;transform:scale(1.56)}
 }
 @media (min-width:681px) and (max-width:850px){
   .scene{left:28%}
@@ -354,15 +346,14 @@ dialog.reserve{width:min(900px,95vw);max-width:100%;height:min(744px,94dvh);max-
 .resCrew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
 .resCrew button{text-align:left}
 .resPortrait{height:clamp(105px,15dvh,145px);position:relative;overflow:hidden;border-radius:12px;background:#1a1a1a}
-.resPortrait img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1);transition:filter .35s}
-.resPortrait:not(.barber2) img{transform:scale(1.22);transform-origin:50% 33%}.resPortrait.barber2 img{transform:scale(1.5);transform-origin:50% 37%}
+.resPortrait img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1);transition:filter .35s}
 .resPortrait svg{position:absolute;bottom:9px;right:9px;color:white;border:1px solid #fff6;background:#0006;padding:5px;border-radius:50%}
 .resCrew strong{font:500 25px/1.1 var(--heading);text-transform:uppercase;letter-spacing:-.035em;display:inline-block;margin:9px 7px 3px 0}
 .resCrew small{display:inline-block}
 .resCrew b{font-size:13px;display:block}
 .resPerson,.resTicket{background:white;border-radius:14px;text-align:left;width:100%;font-size:14px;line-height:1.3;font-weight:800}
 .resPerson{gap:12px;padding:11px 15px}
-.resPerson img{width:45px;height:45px;object-fit:cover;border-radius:50%;filter:grayscale(1)}
+.resPerson img{width:45px;height:45px;object-fit:cover;object-position:50% 15%;border-radius:50%;filter:grayscale(1)}
 .resPerson svg,.resTicket button{margin-left:auto}
 .resWeek{justify-content:space-between;font-size:16px;font-weight:800;margin:15px 0 8px}
 .resWeek button:last-child{margin-right:-11px}
