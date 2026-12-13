@@ -95,7 +95,7 @@ async function sendConfirmation(b: {
   const brevoKey = process.env.BREVO_API_KEY
   const resendKey = process.env.RESEND_API_KEY
   if (!brevoKey && !resendKey) return 'skipped-no-email-key'
-  const fromName = process.env.EMAIL_FROM_NAME || 'ICON Barber Shop'
+  const fromName = process.env.EMAIL_FROM_NAME || 'ICON Booking'
   const fromEmail = process.env.EMAIL_FROM_ADDRESS || 'frszoltan21@gmail.com'
   const from = process.env.EMAIL_FROM || `${fromName} <${fromEmail}>`
   const dateHu = new Date(b.date + 'T00:00:00Z').toLocaleDateString('hu-HU', {
