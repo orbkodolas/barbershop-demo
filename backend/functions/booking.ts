@@ -103,7 +103,7 @@ async function sendConfirmation(b: {
   })
   // Email design mirrors the live site but is dark end to end: Gmail dark
   // mode inverts light sections, so there is no paper/white part. The hero
-  // is one composited img (public/icon/hero-email-v3.jpg): the studio photo
+  // is one composited img (public/icon/hero-email-v4.jpg): the studio photo
   // cropped from its middle downwards (chair and floor), darkened, with the
   // website logo centered on top of it. Gmail drops CSS background images,
   // so photo-behind-logo only works baked into a single image. No marquee
@@ -117,7 +117,7 @@ async function sendConfirmation(b: {
   // (h1 span in src/index.css), because Gmail and Outlook block SVG in email.
   const site = 'https://orbkodolas.github.io/iconbarbershop'
   const logoPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/backend-neon-booking/public/icon/logo-email-v2.png'
-  const heroPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/backend-neon-booking/public/icon/hero-email-v3.jpg'
+  const heroPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/backend-neon-booking/public/icon/hero-email-v4.jpg'
   const head = "'Oswald','Arial Narrow',Impact,Arial,sans-serif"
   const body = "'Manrope',Arial,Helvetica,sans-serif"
   const html = `<!doctype html>
@@ -153,7 +153,7 @@ table{border-collapse:collapse!important}
 <!-- HERO: one composited image, studio photo (bottom half) darkened with
      the website logo centered on it, full bleed edge to edge. -->
 <tr><td bgcolor="#101010" style="background-color:#101010;padding:0;font-size:0;line-height:0">
-<img class="fluid" src="${heroPng}" width="640" alt="ICON Barber Shop, Male Hairdressing and Barbering, Orosh&aacute;za, dem&oacute; foglal&aacute;s" style="display:block;width:100%;max-width:100%;height:auto;border:0;background-color:#101010;color:#ffffff;font-family:${head};font-size:40px;font-weight:700;letter-spacing:4px;text-align:center">
+<img class="fluid" src="${heroPng}" width="640" alt="ICON Barber Shop, Male Hairdressing and Barbering, Orosh&aacute;za" style="display:block;width:100%;max-width:100%;height:auto;border:0;background-color:#101010;color:#ffffff;font-family:${head};font-size:40px;font-weight:700;letter-spacing:4px;text-align:center">
 </td></tr>
 
 <!-- CONFIRMATION: dark section on purpose. Gmail dark mode inverts light
@@ -167,33 +167,37 @@ table{border-collapse:collapse!important}
 
 <!-- TICKET -->
 <tr><td class="pad" bgcolor="#161616" style="background-color:#161616;padding:24px 28px 38px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#1e1e1e" style="width:100%;background-color:#1e1e1e;border:1px solid #3a3a3a;border-radius:18px">
-<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:24px 24px 20px;border-radius:18px 18px 0 0">
+<!-- Ticket frame: border and radius on ONE cell. The global
+     border-collapse:collapse made the table border draw square corners
+     around the rounded cell backgrounds (square stroke). Here the outer
+     table is separate, the single wrapper cell carries bg+border+radius,
+     and the inner rows are transparent so nothing paints square corners
+     over the rounding. -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate!important;border-spacing:0">
+<tr><td bgcolor="#1e1e1e" style="background-color:#1e1e1e;border:1px solid #3a3a3a;border-radius:18px;padding:0;overflow:hidden">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%">
+<tr><td class="tpad" style="padding:24px 24px 20px">
 <div style="font-size:14px;font-weight:650;color:#ffffff">${dateHu}</div>
 <div class="time" style="font-family:${head};font-size:46px;line-height:1.15;font-weight:550;letter-spacing:-2px;color:#ffffff;white-space:nowrap">${time(b.minute)}<span style="color:#999999">&nbsp;&ndash;&nbsp;</span>${time(b.minute + b.minutes)}</div>
 <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#d4d4d4">${esc(b.serviceTitle)} &middot; ${b.minutes} perc</div>
 </td></tr>
-<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:0 24px"><div style="border-top:1px dashed #555555;font-size:0;line-height:0">&nbsp;</div></td></tr>
-<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:18px 24px 20px">
-<!-- Section label like the site (.micro.tick): 30px rule, 12px gap, 11px
-     uppercase letter-spaced, above the barber photo, full width. -->
+<tr><td class="tpad" style="padding:0 24px"><div style="border-top:1px dashed #555555;font-size:0;line-height:0">&nbsp;</div></td></tr>
+<tr><td class="tpad" style="padding:18px 24px 20px">
+<!-- Label above the barber name, next to the photo: Manrope light
+     (weight 300, body stack with Arial/sans-serif fallback), small
+     size and tight letter-spacing. -->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-<tr>
-<td width="30" valign="middle" style="width:30px"><div style="width:30px;height:1px;background-color:#aaaaaa;font-size:0;line-height:0">&nbsp;</div></td>
-<td valign="middle" style="padding-left:12px;font-size:11px;font-weight:700;letter-spacing:2.3px;text-transform:uppercase;color:#aaaaaa">Borb&eacute;lyod</td>
-</tr>
-</table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px">
 <tr>
 <td width="74" valign="middle"><img src="${site}/icon/${b.barberId}0.png" width="74" height="74" alt="${esc(b.barberName)}" style="display:block;width:74px;height:74px;border-radius:50%;border:0;background-color:#222222"></td>
 <td valign="middle" style="padding-left:16px">
+<div style="font-family:'Manrope',Arial,sans-serif;font-size:9px;line-height:1.2;font-weight:300;letter-spacing:1px;text-transform:uppercase;color:#aaaaaa;margin-bottom:7px">Borb&eacute;lyod</div>
 <div class="barber" style="font-family:${head};font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-1px;text-transform:uppercase;color:#ffffff">${esc(b.barberName)}</div>
 </td>
 </tr>
 </table>
 </td></tr>
-<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:0 24px"><div style="border-top:1px dashed #555555;font-size:0;line-height:0">&nbsp;</div></td></tr>
-<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:16px 24px">
+<tr><td class="tpad" style="padding:0 24px"><div style="border-top:1px dashed #555555;font-size:0;line-height:0">&nbsp;</div></td></tr>
+<tr><td class="tpad" style="padding:16px 24px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed">
 <tr>
 <td width="38%" valign="top" style="width:38%;font-size:15px;font-weight:700;color:#aaaaaa">Szolg&aacute;ltat&aacute;s</td>
@@ -201,13 +205,15 @@ table{border-collapse:collapse!important}
 </tr>
 </table>
 </td></tr>
-<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:0 24px"><div style="border-top:1px dashed #555555;font-size:0;line-height:0">&nbsp;</div></td></tr>
-<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:16px 24px 22px;border-radius:0 0 18px 18px">
+<tr><td class="tpad" style="padding:0 24px"><div style="border-top:1px dashed #555555;font-size:0;line-height:0">&nbsp;</div></td></tr>
+<tr><td class="tpad" style="padding:16px 24px 22px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed">
 <tr>
 <td width="38%" valign="middle" style="width:38%;font-size:15px;font-weight:700;color:#aaaaaa">&Aacute;r</td>
 <td width="62%" valign="middle" align="right" style="width:62%;padding-left:16px;font-family:${head};font-size:26px;font-weight:550;letter-spacing:-1px;color:#ffffff">${b.price.toLocaleString('hu-HU')} Ft</td>
 </tr>
+</table>
+</td></tr>
 </table>
 </td></tr>
 </table>
