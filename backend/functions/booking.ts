@@ -188,7 +188,7 @@ table{border-collapse:collapse!important}
      size and tight letter-spacing. -->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 <tr>
-<td width="74" valign="middle"><img src="${site}/icon/${b.barberId}0.png" width="74" height="74" alt="${esc(b.barberName)}" style="display:block;width:74px;height:74px;border-radius:50%;border:0;background-color:#222222"></td>
+<td width="74" valign="middle"><img src="https://raw.githubusercontent.com/orbkodolas/iconbarbershop/main/public/icon/${b.barberId}-email-color-v1.png" width="74" height="74" alt="${esc(b.barberName)}" style="display:block;width:74px;height:74px;border-radius:50%;border:0;background-color:#222222"></td>
 <td valign="middle" style="padding-left:16px">
 <div style="font-family:'Manrope',Arial,sans-serif;font-size:9px;line-height:1.2;font-weight:300;letter-spacing:1px;text-transform:uppercase;color:#aaaaaa;margin-bottom:7px">Borb&eacute;lyod</div>
 <div class="barber" style="font-family:${head};font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-1px;text-transform:uppercase;color:#ffffff">${esc(b.barberName)}</div>
