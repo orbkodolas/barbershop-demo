@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 import {route,address,crew,local,media,workFile,services} from './catalog'
 import {BookingProvider,Book} from './Booking'
 const call='tel:+36301234567'
-const social='https://orbkodolas.github.io/portfolio/'
+const social='https://orbkodolas.github.io/portfolio/contact'
 const nav=[['arak','Árlista'],['csapat','Borbélyok'],['munkak','Munkáink'],['kapcsolat','Kapcsolat']]
 const photos=crew.flatMap(b=>b.works.map((n,order)=>({b,order,file:workFile(b.id,n)}))).sort((a,b)=>a.order-b.order)
 const num=(n:number)=>String(n).padStart(2,'0')

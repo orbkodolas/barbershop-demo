@@ -1,4 +1,4 @@
-export const route='#kapcsolat'
+export const route='https://orbkodolas.github.io/portfolio/contact'
 export const local=(window as Window & {placeholderMedia?:Record<string,string>}).placeholderMedia
 export const media=(key:string)=>local?.[key]??'./media/'+key
 export const address='1171 Budapest, Example utca 1. (XVII. kerület)'

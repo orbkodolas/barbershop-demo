@@ -215,7 +215,7 @@ table{border-collapse:collapse!important}
 </td></tr>
 </table>
 <div style="margin-top:22px;text-align:center">
-<a href="${site}/" style="display:inline-block;background-color:#ffffff;color:#101010;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:-.3px;border-radius:999px;padding:16px 46px">Weboldal megnyit&aacute;sa&nbsp;&nbsp;&#8599;</a>
+<a href="https://orbkodolas.github.io/portfolio/contact" style="display:inline-block;background-color:#ffffff;color:#101010;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:-.3px;border-radius:999px;padding:16px 46px">Weboldal megnyit&aacute;sa&nbsp;&nbsp;&#8599;</a>
 </div>
 </td></tr>
 
