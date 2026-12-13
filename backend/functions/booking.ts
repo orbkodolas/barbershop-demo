@@ -1,5 +1,5 @@
 // ICON Barber Shop booking backend, Neon Function (Node.js 24).
-// POST /bookings  -> validate, save to Neon Postgres, send confirmation email via Resend.
+// POST /bookings  -> validate, save to Neon Postgres, send confirmation email via Brevo (Resend fallback).
 // GET  /health    -> liveness check.
 // GET  /availability?barber=gergo&date=2026-12-20 -> booked ranges that day.
 import pg from 'pg'
@@ -92,9 +92,12 @@ async function sendConfirmation(b: {
   name: string; email: string; barberName: string; serviceTitle: string
   date: string; minute: number; minutes: number; price: number
 }): Promise<string> {
-  const key = process.env.RESEND_API_KEY
-  if (!key) return 'skipped-no-resend-key'
-  const from = process.env.EMAIL_FROM || 'ICON Barber Shop <onboarding@resend.dev>'
+  const brevoKey = process.env.BREVO_API_KEY
+  const resendKey = process.env.RESEND_API_KEY
+  if (!brevoKey && !resendKey) return 'skipped-no-email-key'
+  const fromName = process.env.EMAIL_FROM_NAME || 'ICON Barber Shop'
+  const fromEmail = process.env.EMAIL_FROM_ADDRESS || 'frszoltan21@gmail.com'
+  const from = process.env.EMAIL_FROM || `${fromName} <${fromEmail}>`
   const dateHu = new Date(b.date + 'T00:00:00Z').toLocaleDateString('hu-HU', {
     year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC',
   })
@@ -108,15 +111,29 @@ async function sendConfirmation(b: {
     Ár: ${b.price.toLocaleString('hu-HU')} Ft<br>
     Cím: 5900 Orosháza, Kossuth Lajos utca 28.</p>
     <p>Várunk szeretettel!<br>ICON Barber Shop</p></div>`
+  const subject = `ICON Barber Shop, időpont visszaigazolás: ${dateHu} ${time(b.minute)}`
+  if (brevoKey) {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {'api-key': brevoKey, 'Content-Type': 'application/json', accept: 'application/json'},
+      body: JSON.stringify({
+        sender: {name: fromName, email: fromEmail},
+        to: [{email: b.email, name: b.name}],
+        replyTo: {name: fromName, email: fromEmail},
+        subject,
+        htmlContent: html,
+      }),
+    })
+    if (!res.ok) {
+      console.error('Brevo error', res.status, await res.text())
+      return 'failed'
+    }
+    return 'sent'
+  }
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: {Authorization: `Bearer ${key}`, 'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      from,
-      to: [b.email],
-      subject: `ICON Barber Shop, időpont visszaigazolás: ${dateHu} ${time(b.minute)}`,
-      html,
-    }),
+    headers: {Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json'},
+    body: JSON.stringify({from, to: [b.email], subject, html}),
   })
   if (!res.ok) {
     console.error('Resend error', res.status, await res.text())
