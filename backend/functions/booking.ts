@@ -116,8 +116,8 @@ async function sendConfirmation(b: {
   // the site's hero lockup, BARBER SHOP justified under the full logo width
   // (h1 span in src/index.css), because Gmail and Outlook block SVG in email.
   const site = 'https://orbkodolas.github.io/iconbarbershop'
-  const logoPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/backend-neon-booking/public/icon/logo-email-v2.png'
-  const heroPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/backend-neon-booking/public/icon/hero-email-v4.jpg'
+  const logoPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/main/public/icon/logo-email-v2.png'
+  const heroPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/main/public/icon/hero-email-v4.jpg'
   const head = "'Oswald','Arial Narrow',Impact,Arial,sans-serif"
   const body = "'Manrope',Arial,Helvetica,sans-serif"
   const html = `<!doctype html>
