@@ -102,9 +102,14 @@ async function sendConfirmation(b: {
     year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC',
   })
   // Email design mirrors the live site but is dark end to end: Gmail dark
-  // mode inverts light sections, so there is no paper/white part. The studio
-  // photo is a real img (public/icon/studio-email.jpg, darkened), because
-  // Gmail drops CSS background images. No marquee tape (removed on request).
+  // mode inverts light sections, so there is no paper/white part. The hero
+  // is one composited img (public/icon/hero-email-v3.jpg): the studio photo
+  // cropped from its middle downwards (chair and floor), darkened, with the
+  // website logo centered on top of it. Gmail drops CSS background images,
+  // so photo-behind-logo only works baked into a single image. No marquee
+  // tape (removed on request). Layout is fluid: full width on phones,
+  // max-width centered on tablet and desktop, media queries shrink the
+  // headline and the time so 12:00 - 13:00 never wraps to two lines.
   // The logo is the website's own Logo() component from src/App.tsx on main,
   // paths copied verbatim into public/icon/logo.svg. The email image
   // (public/icon/logo-email-v2.png) is that exact SVG rendered to PNG with
@@ -112,66 +117,75 @@ async function sendConfirmation(b: {
   // (h1 span in src/index.css), because Gmail and Outlook block SVG in email.
   const site = 'https://orbkodolas.github.io/iconbarbershop'
   const logoPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/backend-neon-booking/public/icon/logo-email-v2.png'
+  const heroPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/backend-neon-booking/public/icon/hero-email-v3.jpg'
   const head = "'Oswald','Arial Narrow',Impact,Arial,sans-serif"
   const body = "'Manrope',Arial,Helvetica,sans-serif"
   const html = `<!doctype html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>ICON Booking Demo</title></head>
-<body bgcolor="#101010" style="margin:0;padding:0;background-color:#101010">
+<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>ICON Booking Demo</title>
+<style>
+html,body{margin:0!important;padding:0!important;width:100%!important}
+img{border:0;height:auto;line-height:100%;outline:none;text-decoration:none}
+table{border-collapse:collapse!important}
+.wrap{width:100%!important;max-width:640px!important}
+.fluid{width:100%!important;max-width:100%!important;height:auto!important}
+@media only screen and (max-width:680px){
+.wrap{max-width:100%!important}
+.pad{padding-left:20px!important;padding-right:20px!important}
+.tpad{padding-left:18px!important;padding-right:18px!important}
+.h1{font-size:44px!important}
+.time{font-size:42px!important}
+}
+@media only screen and (max-width:400px){
+.pad{padding-left:16px!important;padding-right:16px!important}
+.tpad{padding-left:16px!important;padding-right:16px!important}
+.h1{font-size:38px!important}
+.time{font-size:36px!important;letter-spacing:-1px!important}
+.barber{font-size:28px!important}
+}
+</style></head>
+<body bgcolor="#101010" style="margin:0;padding:0;width:100%;background-color:#101010">
 <div style="display:none;max-height:0;overflow:hidden">DEMÓ foglalás visszaigazolás, ${esc(b.serviceTitle)}, ${dateHu} ${time(b.minute)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#101010" style="background-color:#101010">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#101010" style="width:100%;background-color:#101010">
 <tr><td align="center" bgcolor="#101010" style="padding:0;background-color:#101010">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#101010" style="width:100%;max-width:600px;background-color:#101010;font-family:${body}">
+<table role="presentation" class="wrap" width="100%" cellpadding="0" cellspacing="0" bgcolor="#101010" style="width:100%;max-width:640px;background-color:#101010;font-family:${body}">
 
-<!-- HEADER: solid ink, website logo. No background image, Gmail drops those. -->
-<tr><td bgcolor="#101010" style="background-color:#101010;padding:26px 28px 30px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-<tr>
-<td style="font-size:10px;font-weight:800;letter-spacing:3px;color:#ffffff">&#8212;&nbsp;&nbsp;OROSH&Aacute;ZA</td>
-<td align="right"><span style="display:inline-block;padding:7px 14px;border:1px solid #666666;border-radius:999px;background-color:#1c1c1c;font-size:10px;font-weight:800;letter-spacing:3px;color:#ffffff">DEM&Oacute; FOGLAL&Aacute;S</span></td>
-</tr>
-</table>
-<div style="margin-top:38px">
-<img src="${logoPng}" width="300" alt="ICON Barber Shop" style="display:block;width:300px;max-width:85%;height:auto;border:0;color:#ffffff;font-family:${head};font-size:56px;font-weight:700;letter-spacing:6px">
-</div>
-<div style="margin-top:26px;font-size:11px;font-weight:700;letter-spacing:3px;color:#d8d8d8">MALE HAIRDRESSING &amp; BARBERING</div>
-</td></tr>
-
-<!-- STUDIO PHOTO as a real img so Gmail shows it -->
+<!-- HERO: one composited image, studio photo (bottom half) darkened with
+     the website logo centered on it, full bleed edge to edge. -->
 <tr><td bgcolor="#101010" style="background-color:#101010;padding:0;font-size:0;line-height:0">
-<img src="https://raw.githubusercontent.com/orbkodolas/iconbarbershop/backend-neon-booking/public/icon/studio-email.jpg" width="100%" alt="ICON Barber Shop Orosh&aacute;za" style="display:block;width:100%;max-width:100%;height:auto;border:0">
+<img class="fluid" src="${heroPng}" width="640" alt="ICON Barber Shop, Male Hairdressing and Barbering, Orosh&aacute;za, dem&oacute; foglal&aacute;s" style="display:block;width:100%;max-width:100%;height:auto;border:0;background-color:#101010;color:#ffffff;font-family:${head};font-size:40px;font-weight:700;letter-spacing:4px;text-align:center">
 </td></tr>
 
 <!-- CONFIRMATION: dark section on purpose. Gmail dark mode inverts light
      sections, so the whole letter is ink with white text and looks the
      same in dark and light mode. -->
-<tr><td bgcolor="#161616" style="background-color:#161616;padding:38px 28px 6px">
+<tr><td class="pad" bgcolor="#161616" style="background-color:#161616;padding:34px 28px 6px">
 <div style="font-size:11px;font-weight:800;letter-spacing:3px;color:#aaaaaa">&#8212;&nbsp;&nbsp;VISSZAIGAZOL&Aacute;S</div>
-<h1 style="margin:14px 0 10px;font-family:${head};font-size:50px;line-height:1.02;font-weight:550;letter-spacing:-2px;text-transform:uppercase;color:#ffffff">Lefoglalva.</h1>
+<h1 class="h1" style="margin:14px 0 10px;font-family:${head};font-size:50px;line-height:1.02;font-weight:550;letter-spacing:-2px;text-transform:uppercase;color:#ffffff">Lefoglalva.</h1>
 <p style="margin:0;font-size:16px;line-height:1.65;color:#cccccc">Szia ${esc(b.name)}! Az id&#337;pontodat lefoglaltuk.<br><strong style="color:#ffffff">Ez dem&oacute; foglal&aacute;s, val&oacute;s id&#337;pont nem j&ouml;tt l&eacute;tre.</strong></p>
 </td></tr>
 
 <!-- TICKET -->
-<tr><td bgcolor="#161616" style="background-color:#161616;padding:24px 28px 38px">
+<tr><td class="pad" bgcolor="#161616" style="background-color:#161616;padding:24px 28px 38px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#1e1e1e" style="width:100%;background-color:#1e1e1e;border:1px solid #3a3a3a;border-radius:18px">
-<tr><td bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:24px 24px 20px;border-radius:18px 18px 0 0">
+<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:24px 24px 20px;border-radius:18px 18px 0 0">
 <div style="font-size:14px;font-weight:650;color:#ffffff">${dateHu}</div>
-<div style="font-family:${head};font-size:48px;line-height:1.12;font-weight:550;letter-spacing:-2px;color:#ffffff">${time(b.minute)}<span style="color:#999999">&nbsp;&ndash;&nbsp;</span>${time(b.minute + b.minutes)}</div>
+<div class="time" style="font-family:${head};font-size:46px;line-height:1.15;font-weight:550;letter-spacing:-2px;color:#ffffff;white-space:nowrap">${time(b.minute)}<span style="color:#999999">&nbsp;&ndash;&nbsp;</span>${time(b.minute + b.minutes)}</div>
 <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#d4d4d4">${esc(b.serviceTitle)} &middot; ${b.minutes} perc</div>
 </td></tr>
-<tr><td bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:18px 24px">
+<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:18px 24px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 <tr>
 <td width="74" valign="middle"><img src="${site}/icon/${b.barberId}0.png" width="74" height="74" alt="${esc(b.barberName)}" style="display:block;width:74px;height:74px;border-radius:50%;border:0;background-color:#222222"></td>
 <td valign="middle" style="padding-left:16px">
 <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#aaaaaa">Borb&eacute;lyod</div>
-<div style="font-family:${head};font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-1px;text-transform:uppercase;color:#ffffff">${esc(b.barberName)}</div>
+<div class="barber" style="font-family:${head};font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-1px;text-transform:uppercase;color:#ffffff">${esc(b.barberName)}</div>
 </td>
 </tr>
 </table>
 </td></tr>
-<tr><td bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:0 24px"><div style="border-top:1px dashed #555555;font-size:0;line-height:0">&nbsp;</div></td></tr>
-<tr><td bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:16px 24px">
+<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:0 24px"><div style="border-top:1px dashed #555555;font-size:0;line-height:0">&nbsp;</div></td></tr>
+<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:16px 24px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed">
 <tr>
 <td width="38%" valign="top" style="width:38%;font-size:15px;font-weight:700;color:#aaaaaa">Szolg&aacute;ltat&aacute;s</td>
@@ -179,8 +193,8 @@ async function sendConfirmation(b: {
 </tr>
 </table>
 </td></tr>
-<tr><td bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:0 24px"><div style="border-top:1px dashed #555555;font-size:0;line-height:0">&nbsp;</div></td></tr>
-<tr><td bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:16px 24px 22px;border-radius:0 0 18px 18px">
+<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:0 24px"><div style="border-top:1px dashed #555555;font-size:0;line-height:0">&nbsp;</div></td></tr>
+<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:16px 24px 22px;border-radius:0 0 18px 18px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed">
 <tr>
 <td width="38%" valign="middle" style="width:38%;font-size:15px;font-weight:700;color:#aaaaaa">&Aacute;r</td>
@@ -195,7 +209,7 @@ async function sendConfirmation(b: {
 </td></tr>
 
 <!-- FOOTER -->
-<tr><td bgcolor="#101010" style="background-color:#101010;padding:32px 28px;border-top:1px solid #333333">
+<tr><td class="pad" bgcolor="#101010" style="background-color:#101010;padding:32px 28px;border-top:1px solid #333333">
 <img src="${logoPng}" width="120" alt="ICON Barber Shop" style="display:block;width:120px;height:auto;border:0;color:#ffffff;font-family:${head};font-size:26px;font-weight:700;letter-spacing:3px">
 <p style="margin:22px 0 4px;font-size:14px;line-height:1.6;color:#cccccc">5900 Orosh&aacute;za, Kossuth Lajos utca 28.<br>+36 30 388 3128</p>
 <p style="margin:14px 0 0;font-size:11px;font-weight:700;letter-spacing:3px;color:#888888">ICON BOOKING DEMO &middot; DEM&Oacute; LEV&Eacute;L</p>
