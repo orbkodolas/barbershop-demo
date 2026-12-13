@@ -101,17 +101,44 @@ async function sendConfirmation(b: {
   const dateHu = new Date(b.date + 'T00:00:00Z').toLocaleDateString('hu-HU', {
     year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC',
   })
-  const html = `<div style="font-family:Arial,sans-serif;background:#111;color:#eee;padding:32px">
-    <h1 style="letter-spacing:4px">ICON</h1>
-    <p>Szia ${esc(b.name)}!</p>
-    <p>Az időpontodat lefoglaltuk.</p>
-    <p><strong>Ez demó foglalás, valós időpont nem jött létre.</strong></p>
-    <p><strong>${esc(b.serviceTitle)}</strong><br>
-    Borbély: ${esc(b.barberName)}<br>
-    Időpont: ${dateHu}, ${time(b.minute)} – ${time(b.minute + b.minutes)}<br>
-    Ár: ${b.price.toLocaleString('hu-HU')} Ft<br>
-    Cím: 5900 Orosháza, Kossuth Lajos utca 28.</p>
-    <p>Várunk szeretettel!<br>ICON Barber Shop</p></div>`
+  const html = `<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#0a0a0a">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0a0a0a;padding:24px 12px">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#141414;border:1px solid #2b2b2b;border-radius:16px;overflow:hidden;font-family:Arial,Helvetica,sans-serif">
+<tr><td style="padding:36px 32px 8px;text-align:center">
+<div style="font-size:44px;font-weight:900;letter-spacing:10px;color:#f5f5f5;line-height:1">ICON</div>
+<div style="margin-top:8px;font-size:11px;letter-spacing:4px;color:#9a9a9a">MALE HAIRDRESSING &amp; BARBERING</div>
+<div style="margin:22px auto 0;width:56px;height:3px;background:linear-gradient(90deg,#555,#e8e8e8,#555);border-radius:2px"></div>
+</td></tr>
+<tr><td style="padding:20px 32px 0;text-align:center">
+<div style="display:inline-block;padding:6px 14px;border:1px solid #4a4a4a;border-radius:999px;font-size:11px;letter-spacing:3px;color:#d8d8d8">DEMÓ FOGLALÁS</div>
+<h1 style="margin:18px 0 6px;font-size:26px;line-height:1.25;color:#ffffff">Szia ${esc(b.name)}!</h1>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#bdbdbd">Az időpontodat lefoglaltuk.<br><strong style="color:#ffffff">Ez demó foglalás, valós időpont nem jött létre.</strong></p>
+</td></tr>
+<tr><td style="padding:24px 32px 8px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1d1d1d;border:1px solid #333;border-radius:12px">
+<tr><td style="padding:18px 20px 6px;font-size:11px;letter-spacing:3px;color:#8f8f8f">SZOLGÁLTATÁS</td></tr>
+<tr><td style="padding:0 20px 14px;font-size:19px;font-weight:bold;color:#ffffff">${esc(b.serviceTitle)}</td></tr>
+<tr><td style="padding:0 20px"><div style="height:1px;background:#333"></div></td></tr>
+<tr><td style="padding:14px 20px 0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;color:#e6e6e6">
+<tr><td style="padding:5px 0;color:#9a9a9a">Borbély</td><td align="right" style="padding:5px 0;font-weight:bold">${esc(b.barberName)}</td></tr>
+<tr><td style="padding:5px 0;color:#9a9a9a">Dátum</td><td align="right" style="padding:5px 0;font-weight:bold">${dateHu}</td></tr>
+<tr><td style="padding:5px 0;color:#9a9a9a">Időpont</td><td align="right" style="padding:5px 0;font-weight:bold">${time(b.minute)} – ${time(b.minute + b.minutes)}</td></tr>
+<tr><td style="padding:5px 0 14px;color:#9a9a9a">Ár</td><td align="right" style="padding:5px 0 14px;font-size:18px;font-weight:bold;color:#ffffff">${b.price.toLocaleString('hu-HU')} Ft</td></tr>
+</table></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:16px 32px 32px;text-align:center">
+<p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#bdbdbd">5900 Orosháza, Kossuth Lajos utca 28.</p>
+<p style="margin:0;font-size:15px;color:#ffffff">Várunk szeretettel!<br><strong style="letter-spacing:2px">ICON BARBER SHOP</strong></p>
+<p style="margin:18px 0 0;font-size:11px;letter-spacing:2px;color:#777">ICON BOOKING DEMO</p>
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>`
   const subject = `ICON Booking Demo, időpont visszaigazolás: ${dateHu} ${time(b.minute)}`
   if (brevoKey) {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
