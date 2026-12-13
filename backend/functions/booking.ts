@@ -8,10 +8,10 @@ const {Pool} = pg
 const pool = new Pool({connectionString: process.env.DATABASE_URL})
 
 const BARBERS: Record<string, string> = {
-  barber1: 'Borbély 1',
-  barber2: 'Borbély 2',
-  barber3: 'Borbély 3',
-  barber4: 'Borbély 4',
+  barber1: 'Ádám',
+  barber2: 'Bence',
+  barber3: 'Dániel',
+  barber4: 'Marcell',
 }
 // Mirrors src/demoSlots.ts offers: [minutes, priceHuf]
 const SERVICES: Array<[string, number, number]> = [
@@ -222,7 +222,7 @@ table{border-collapse:collapse!important}
 <!-- FOOTER -->
 <tr><td class="pad" bgcolor="#101010" style="background-color:#101010;padding:32px 28px;border-top:1px solid #333333">
 <img src="${logoPng}" width="120" alt="Barber Shop" style="display:block;width:120px;height:auto;border:0;color:#ffffff;font-family:${head};font-size:26px;font-weight:700;letter-spacing:3px">
-<p style="margin:22px 0 4px;font-size:14px;line-height:1.6;color:#cccccc">1234 V&aacute;ros, P&eacute;lda utca 1.<br>+36 30 123 4567</p>
+<p style="margin:22px 0 4px;font-size:14px;line-height:1.6;color:#cccccc">1181 Budapest, Example utca 1. (XVIII. ker&uuml;let)<br>+36 30 123 4567</p>
 <p style="margin:14px 0 0;font-size:11px;font-weight:700;letter-spacing:3px;color:#888888">BARBER SHOP DEMO &middot; DEM&Oacute; LEV&Eacute;L</p>
 </td></tr>
 

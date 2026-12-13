@@ -1,12 +1,12 @@
 export const route='#kapcsolat'
 export const local=(window as Window & {placeholderMedia?:Record<string,string>}).placeholderMedia
 export const media=(key:string)=>local?.[key]??'./media/'+key
-export const address='1234 Város, Példa utca 1.'
+export const address='1181 Budapest, Example utca 1. (XVIII. kerület)'
 export const crew=[
-  {id:'barber1',name:'Borbély 1',role:'Master barber',reviews:120,works:[1,2,3,4]},
-  {id:'barber2',name:'Borbély 2',role:'Master barber',reviews:118,works:[1,2,3,4,5,6,7,8]},
-  {id:'barber3',name:'Borbély 3',role:'Barber',reviews:132,works:[1,2,3,4,5,6]},
-  {id:'barber4',name:'Borbély 4',role:'Beginner barber',reviews:36,works:[1,2,3,4,5,6,7,8,9,10,11]}
+  {id:'barber1',name:'Ádám',role:'Master barber',reviews:120,works:[1,2,3,4]},
+  {id:'barber2',name:'Bence',role:'Master barber',reviews:118,works:[1,2,3,4,5,6,7,8]},
+  {id:'barber3',name:'Dániel',role:'Barber',reviews:132,works:[1,2,3,4,5,6]},
+  {id:'barber4',name:'Marcell',role:'Beginner barber',reviews:36,works:[1,2,3,4,5,6,7,8,9,10,11]}
 ]
 export const services=[
   ['Hajvágás','45–60','4 600 – 6 500','Klasszikus forma vagy friss átmenet? Mutasd meg, milyen fazont szeretnél.'],

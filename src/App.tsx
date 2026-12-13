@@ -166,7 +166,7 @@ function Hero({radio,onTrack}:{radio:Ref<Player>,onTrack:(index:number)=>void}){
     </div>
     <div className="heroBody wrap">
       <div className="heroText">
-        <a className="location micro" href="#kapcsolat"><MapPin size={15}/>Város</a>
+        <a className="location micro" href="#kapcsolat"><MapPin size={15}/>Budapest, XVIII. kerület</a>
         <h1 aria-label="Barber Shop"><Logo/><span>Shop</span></h1>
         <Book/>
       </div>
@@ -301,7 +301,7 @@ function Contact({active,select}:{active:number,select:(index:number)=>void}){
   return <footer id="kapcsolat" className="wrap">
     <div className="contact section">
       <div className="studio"><img decoding="async" loading="lazy" src={media('studio.jpg')} alt="Placeholder szalon kép"/></div>
-      <div><div className="micro tick rise">Kapcsolat</div><h2 className="rise">Város</h2>
+      <div><div className="micro tick rise">Kapcsolat</div><h2 className="rise">Budapest</h2>
         <div className="textlink address">{address}</div>
         <div className="hours">
           <h3>Nyitvatartás</h3>

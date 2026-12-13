@@ -83,7 +83,7 @@ function Booking({initial,logo,music,dismiss}:{music:ReactNode,initial:Selection
       <aside className="resSide">
         <img src={media('studio.jpg')} alt=""/>
         <div className="resLogo">{logo}<span>Shop</span></div>
-        <div className="resPlace"><MapPin size={16}/>Város</div>
+        <div className="resPlace"><MapPin size={16}/>Budapest, XVIII. kerület</div>
         <div className="resCaption"><strong>Időpont&shy;foglalás</strong>{address}</div>
       </aside>
       <div className="resPanel">
