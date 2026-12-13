@@ -3,7 +3,7 @@ import {defineConfig} from '@neon/config/v1'
 export default defineConfig({
   functions: {
     booking: {
-      name: 'ICON booking',
+      name: 'Barber booking',
       source: './functions/booking.ts',
       env: {
         BREVO_API_KEY: {value: process.env.BREVO_API_KEY, required: false},

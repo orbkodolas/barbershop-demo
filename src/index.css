@@ -104,10 +104,10 @@ p{color:#585858;max-width:330px;font-size:16px;line-height:1.75}
 .crew{display:grid;grid-template-columns:repeat(4,1fr);gap:1.55vw}
 .portrait{aspect-ratio:4/5;overflow:hidden;position:relative;display:block;background:#222}
 .portrait img{width:100%;height:100%;object-fit:cover;transform:scale(1.32);filter:saturate(.54) contrast(1.05);transition:transform .65s,filter .55s}
-.marko img{transform:scale(1.68);transform-origin:50% 35%}
+.barber2 img{transform:scale(1.68);transform-origin:50% 35%}
 .portrait span,.close{position:absolute;right:14px;bottom:14px;background:#0007;backdrop-filter:blur(15px);border:1px solid #ffffff62;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
 @media(hover:hover){.portrait:hover img{transform:scale(1.42);filter:none}}
-@media(hover:hover){.marko:hover img{transform:scale(1.77)}}
+@media(hover:hover){.barber2:hover img{transform:scale(1.77)}}
 .role{color:#b4b4b4;margin:25px 0 9px}
 h3{font-size:clamp(38px,3.8vw,64px);font-weight:500}
 .score{gap:6px;margin:17px 0 23px;font-size:14px}
@@ -118,7 +118,7 @@ h3{font-size:clamp(38px,3.8vw,64px);font-weight:500}
 .tape span{flex:none}
 .filters{justify-content:space-between;margin-bottom:33px}
 .filters>div{gap:8px}
-.filters button{border:1px solid #aaa;border-radius:100px;font-size:14px;padding:10px 20px;font-weight:650}
+.filters button{border:1px solid #aaa;border-radius:100px;font-size:14px;padding:10px 20px;font-weight:650;white-space:nowrap}
 .filters .arrows button{padding:0}
 .filters button:is(:hover,[aria-pressed=true]){background:#111;border-color:#111;color:white}
 .rail{display:flex;gap:1.45vw;padding-inline:var(--pad);scroll-padding-inline:var(--pad);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
@@ -220,7 +220,7 @@ dialog::backdrop{background:#090909ee;backdrop-filter:blur(12px)}
   .pricegrid,.contact{display:flex;flex-direction:column;align-items:stretch;gap:40px}
   .pricegrid .book{display:none}.pricegrid p{max-width:500px;font-size:15px}
   .crew{grid-template-columns:1fr 1fr;gap:44px 18px}.portrait{aspect-ratio:1/1}
-  .portrait img{transform:scale(1.49)}.marko img{transform:scale(1.72)}
+  .portrait img{transform:scale(1.49)}.barber2 img{transform:scale(1.72)}
   .studio{height:55svh;min-height:320px}
   .rail button{width:39vw}.arrows{display:none!important}.rail{gap:14px}
   h2{margin-bottom:26px}.contactLinks{flex-direction:row}
@@ -276,11 +276,11 @@ dialog::backdrop{background:#090909ee;backdrop-filter:blur(12px)}
 .viewer img{touch-action:pan-y pinch-zoom}
 @media(min-width:851px){
   .portrait{aspect-ratio:1/1.12}
-  .portrait:not(.marko) img{transform:scale(1.46);transform-origin:50% 43%}
-  .portrait:not(.marko):hover img{transform:scale(1.53)}
+  .portrait:not(.barber2) img{transform:scale(1.46);transform-origin:50% 43%}
+  .portrait:not(.barber2):hover img{transform:scale(1.53)}
 }
 @media(max-width:850px){
-  .portrait:not(.marko) img{transform-origin:50% 42%;transform:scale(1.56)}
+  .portrait:not(.barber2) img{transform-origin:50% 42%;transform:scale(1.56)}
 }
 @media (min-width:681px) and (max-width:850px){
   .scene{left:28%}
@@ -291,8 +291,7 @@ dialog::backdrop{background:#090909ee;backdrop-filter:blur(12px)}
 }
 .contact.section{padding-bottom:clamp(36px,5vw,86px)}
 .studioMap{margin-bottom:clamp(28px,4vw,70px);border:1px solid var(--line);background:#181818}
-.studioMap iframe{display:block;width:100%;height:clamp(300px,32vw,460px);border:0;filter:grayscale(1);transition:filter .35s}
-.studioMap iframe:is(:hover,:focus){filter:none}
+.mapPlaceholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:clamp(300px,32vw,460px);color:#ddd;background:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px),#1c1c1e;background-size:56px 56px,56px 56px,auto;text-align:center;padding:24px}.mapPlaceholder strong{font-family:var(--heading);font-size:clamp(28px,4vw,48px);text-transform:uppercase;letter-spacing:-.03em}.mapPlaceholder span{color:#aaa}
 .studioMap p{max-width:none;padding:26px;color:#ccc}
 .mapAddress,.mapAddress span{display:flex;align-items:center;gap:12px}
 .mapAddress{padding:20px 24px;justify-content:space-between;font-size:15px}
@@ -356,7 +355,7 @@ dialog.reserve{width:min(900px,95vw);max-width:100%;height:min(744px,94dvh);max-
 .resCrew button{text-align:left}
 .resPortrait{height:clamp(105px,15dvh,145px);position:relative;overflow:hidden;border-radius:12px;background:#1a1a1a}
 .resPortrait img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1);transition:filter .35s}
-.resPortrait:not(.marko) img{transform:scale(1.22);transform-origin:50% 33%}.resPortrait.marko img{transform:scale(1.5);transform-origin:50% 37%}
+.resPortrait:not(.barber2) img{transform:scale(1.22);transform-origin:50% 33%}.resPortrait.barber2 img{transform:scale(1.5);transform-origin:50% 37%}
 .resPortrait svg{position:absolute;bottom:9px;right:9px;color:white;border:1px solid #fff6;background:#0006;padding:5px;border-radius:50%}
 .resCrew strong{font:500 25px/1.1 var(--heading);text-transform:uppercase;letter-spacing:-.035em;display:inline-block;margin:9px 7px 3px 0}
 .resCrew small{display:inline-block}

@@ -1,6 +1,6 @@
-# ICON Barber Shop · Orosháza
+# Barber Shop · Város
 
-[Weboldal](https://orbkodolas.github.io/iconbarbershop/)
+[Weboldal](https://orbkodolas.github.io/barbershop-demo/)
 
 React és TypeScript alapú weboldal Vite-tal, GSAP-animációkkal, Lenis görgetéssel, galériával és időpontválasztóval.
 
@@ -21,7 +21,7 @@ Az időpontválasztó jelenleg helyi mintaadatokat használ a `src/demoSlots.ts`
 
 ## Zene
 
-Az ICON Radio rövidített, egymásba kevert részleteket tartalmaz, módosított hangerővel, tempóval és hangmagassággal.
+A Barber Radio rövidített, egymásba kevert részleteket tartalmaz, módosított hangerővel, tempóval és hangmagassággal.
 
 - [Night City](https://freemusicarchive.org/music/beat-mekanik/single/night-city/) – JMHBM, Johnathon M. Horner, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [Bap Boom](https://freemusicarchive.org/music/Ketsa/the-unveiling/bap-boom/) – Ketsa, [Ketsa.uk](https://ketsa.uk/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

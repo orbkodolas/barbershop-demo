@@ -1,7 +1,7 @@
 // Saved profile estimates and sample availability only. No bookings are persisted.
 const offers=[[45,5600],[60,7100],[30,4100],[60,6600],[45,5100],[90,9700]]
 export function offer(service:number,barber:string){
-  if(!offers[service]||(barber==='marko'&&service===3)||(barber==='roli'&&service===4))return null
+  if(!offers[service]||(barber==='barber2'&&service===3)||(barber==='barber4'&&service===4))return null
   const [minutes,price]=offers[service]
   return {minutes,price:price.toLocaleString('hu-HU',{minimumIntegerDigits:1,useGrouping:true})+' Ft'}
 }
@@ -18,7 +18,7 @@ export function slots(day:number,barber:string,service:number,now:ReturnType<typ
   const item=offer(service,barber)
   if(!item||day<now.day||day>=now.day+28*dayMs)return []
   const dow=new Date(day).getUTCDay()
-  const [start,end]=dow===0?[480,1260]:barber==='roland'?[570,1080]:dow>=5?[570,1230]:[540,1200]
+  const [start,end]=dow===0?[480,1260]:barber==='barber1'?[570,1080]:dow>=5?[570,1230]:[540,1200]
   const seed=day/dayMs+barber.charCodeAt(2)+barber.length
   if(seed%11===0)return []
   const times:number[]=[]

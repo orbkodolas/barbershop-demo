@@ -82,14 +82,14 @@ function Booking({initial,logo,music,dismiss}:{music:ReactNode,initial:Selection
     <div className="resLayout">
       <aside className="resSide">
         <img src={media('studio.jpg')} alt=""/>
-        <div className="resLogo">{logo}<span>Barber Shop</span></div>
-        <div className="resPlace"><MapPin size={16}/>Orosháza</div>
+        <div className="resLogo">{logo}<span>Shop</span></div>
+        <div className="resPlace"><MapPin size={16}/>Város</div>
         <div className="resCaption"><strong>Időpont&shy;foglalás</strong>{address}</div>
       </aside>
       <div className="resPanel">
         <div className="resTop">
           {step>0&&!done&&<button aria-label="Vissza" onClick={back}><ArrowLeft size={20}/></button>}
-          <span>{done?'ICON':('0'+(step+1)+' / 04')}</span>
+          <span>{done?'BARBER':('0'+(step+1)+' / 04')}</span>
           {music}
           <button className="resClose" aria-label="Foglalás bezárása" onClick={dismiss}><X size={21}/></button>
         </div>
@@ -113,7 +113,7 @@ function Booking({initial,logo,music,dismiss}:{music:ReactNode,initial:Selection
               <div className="resCrew">{crew.map(b=>{
                 const q=offer(svc,b.id)
                 return q&&<button key={b.id} onClick={()=>select(svc,b.id)}>
-                  <div className={'resPortrait '+b.id}><img src={media(b.id+'0.png')} alt=""/><ArrowUpRight size={30}/></div>
+                  <div className={'resPortrait '+b.id}><img src={media(b.id+'-0.png')} alt=""/><ArrowUpRight size={30}/></div>
                   <strong>{b.name}</strong><small>{b.role}</small>
                   <b>{q.minutes} perc · {q.price}</b>
                 </button>
@@ -121,7 +121,7 @@ function Booking({initial,logo,music,dismiss}:{music:ReactNode,initial:Selection
             </>}
             {step===2&&person&&<>
               <button className="resPerson" onClick={()=>go(1)}>
-                <img src={media(id+'0.png')} alt=""/><span>{person.name} · {services[svc][0]}<small>{fee}</small></span><Pencil size={16}/>
+                <img src={media(id+'-0.png')} alt=""/><span>{person.name} · {services[svc][0]}<small>{fee}</small></span><Pencil size={16}/>
               </button>
               <References person={person}/>
               <div className="resWeek"><button disabled={!offset} aria-label="Előző hét" onClick={()=>changeWeek(-1)}><ChevronLeft/></button>
@@ -146,12 +146,12 @@ function Booking({initial,logo,music,dismiss}:{music:ReactNode,initial:Selection
                   <div>{date(day,{weekday:'long'})}<span>·</span>{item.minutes} perc</div>
                 </div>
                 <div className="appointmentBarber">
-                  <div className={'resPortrait '+id}><img src={media(id+'0.png')} alt=""/></div>
+                  <div className={'resPortrait '+id}><img src={media(id+'-0.png')} alt=""/></div>
                   <div><small>Borbélyod</small><strong>{person.name}</strong></div>
                 </div>
                 <div className="appointmentPrice"><Scissors size={18}/>{services[svc][0]}<b>{item.price}</b></div>
-                <a className="appointmentPlace" href={route} target="_blank" rel="noopener noreferrer" aria-label={'Útvonaltervezés · '+address}>
-                  <MapPin size={19}/><span>ICON Barber Shop<small>{address}</small></span><ArrowUpRight size={20}/>
+                <a className="appointmentPlace" href={route} aria-label={'Útvonaltervezés · '+address}>
+                  <MapPin size={19}/><span>Barber Shop<small>{address}</small></span><ArrowUpRight size={20}/>
                 </a>
               </div>
               <button className="resSubmit" onClick={dismiss}><span>Bezárás</span><Check size={19}/></button>

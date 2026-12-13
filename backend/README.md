@@ -1,4 +1,4 @@
-# ICON foglalási backend
+# Barber Shop foglalási backend
 
 Neon Function, Node.js 24, Neon PostgreSQL, Brevo e-mail visszaigazolás (Resend tartalék).
 
@@ -7,13 +7,13 @@ Neon Function, Node.js 24, Neon PostgreSQL, Brevo e-mail visszaigazolás (Resend
 A weboldal Lefoglalom gombja POST kérést küld a booking funkcióra.
 A funkció ellenőrzi az adatokat, elmenti a foglalást a Neon adatbázisba,
 a dupla foglalást adatbázis szintű kizárás akadályozza meg, majd
-visszaigazoló e-mailt küld a foglalónak Brevón keresztül. Küldő név: ICON Booking Demo, küldő cím: a Brevóban hitelesített frszoltan21@gmail.com. Saját domain nem kell a demóhoz, a Brevo ingyenes csomagja napi 300 levelet enged.
+visszaigazoló e-mailt küld a foglalónak Brevón keresztül. Küldő név: Barber Shop Demo, küldő cím: a Brevóban hitelesített frszoltan21@gmail.com. Saját domain nem kell a demóhoz, a Brevo ingyenes csomagja napi 300 levelet enged.
 
 Végpontok:
 
 - `GET /health`
 - `POST /bookings` törzs: service, barber, date (YYYY-MM-DD), minute, name, phone, email
-- `GET /availability?barber=gergo&date=2026-12-20`
+- `GET /availability?barber=barber1&date=2026-12-20`
 
 ## Telepítés a dev branchre
 

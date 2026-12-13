@@ -1,12 +1,12 @@
-export const route='https://www.google.com/maps/dir/?api=1&destination=46.5617431,20.6662029'
-export const local=(window as Window & {iconMedia?:Record<string,string>}).iconMedia
-export const media=(key:string)=>local?.[key]??'./icon/'+key
-export const address='5900 Orosháza, Kossuth Lajos utca 28.'
+export const route='#kapcsolat'
+export const local=(window as Window & {placeholderMedia?:Record<string,string>}).placeholderMedia
+export const media=(key:string)=>local?.[key]??'./media/'+key
+export const address='1234 Város, Példa utca 1.'
 export const crew=[
-  {id:'roland',name:'Roland',role:'Master barber',reviews:175,works:[2,4,3,1]},
-  {id:'marko',name:'Márkó',role:'Master barber',reviews:176,works:[5,1,7,2,4,6,8,3]},
-  {id:'gergo',name:'Gergő',role:'Barber',reviews:206,works:[6,1,4,2,5,3]},
-  {id:'roli',name:'Roli',role:'Beginner barber',reviews:24,works:[1,10,8,11,4,5,6,2,7,9,3]}
+  {id:'barber1',name:'Borbély 1',role:'Master barber',reviews:120,works:[1,2,3,4]},
+  {id:'barber2',name:'Borbély 2',role:'Master barber',reviews:118,works:[1,2,3,4,5,6,7,8]},
+  {id:'barber3',name:'Borbély 3',role:'Barber',reviews:132,works:[1,2,3,4,5,6]},
+  {id:'barber4',name:'Borbély 4',role:'Beginner barber',reviews:36,works:[1,2,3,4,5,6,7,8,9,10,11]}
 ]
 export const services=[
   ['Hajvágás','45–60','4 600 – 6 500','Klasszikus forma vagy friss átmenet? Mutasd meg, milyen fazont szeretnél.'],
@@ -17,4 +17,4 @@ export const services=[
   ['Apa-fia hajvágás','90–120','8 100 – 11 000','Két hajvágás, egy közös foglalás.']
 ]
 
-export const workFile=(id:string,n:number)=>id+n+(id==='marko'&&n===3?'.png':'.jpeg')
+export const workFile=(id:string,n:number)=>id+'-'+n+'.jpg'

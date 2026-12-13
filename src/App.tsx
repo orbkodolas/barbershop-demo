@@ -7,17 +7,14 @@ import {smoothScroll} from './smoothScroll'
 gsap.registerPlugin(ScrollTrigger)
 import {route,address,crew,local,media,workFile,services} from './catalog'
 import {BookingProvider,Book} from './Booking'
-const mapUrl='https://www.google.com/maps?'+new URLSearchParams({q:'ICON Barber Shop, '+address.slice(0,-1)+', Magyarország',hl:'hu',z:'17',output:'embed'})
-const call='tel:+36303883128'
-const social='https://www.facebook.com/553361004537723'
+const call='tel:+36301234567'
+const social='#kapcsolat'
 const nav=[['arak','Árlista'],['csapat','Borbélyok'],['munkak','Munkáink'],['kapcsolat','Kapcsolat']]
 const photos=crew.flatMap(b=>b.works.map((n,order)=>({b,order,file:workFile(b.id,n)}))).sort((a,b)=>a.order-b.order)
 const num=(n:number)=>String(n).padStart(2,'0')
 function Logo(){
   return <svg viewBox="0 0 443 87" aria-hidden="true" fill="currentColor">
-    <path d="M0 1h16v85H0zM305 1h16l106 66V1h16v85h-16L321 20v66h-16z"/>
-    <path fill="none" stroke="currentColor" strokeWidth="15.8" d="M146 21C117 0 37 3 37 43.5S117 87 146 66"/>
-    <ellipse cx="224" cy="43.5" rx="60" ry="35.5" fill="none" stroke="currentColor" strokeWidth="15.8"/>
+    <text x="0" y="72" fontFamily="'Oswald Variable',sans-serif" fontSize="82" fontWeight="600" letterSpacing="6" textLength="443" lengthAdjust="spacingAndGlyphs">BARBER</text>
   </svg>
 }
 function Header(){
@@ -32,10 +29,10 @@ function Header(){
   },[])
   return <header className={[(scrolled?'solid':''),(open?'expanded':'')].join(' ')}>
     <div className="navrow wrap">
-      <a className="brand" href="#kezdolap" aria-label="ICON kezdőlap" onClick={()=>setOpen(false)}><Logo/><span>Barber Shop</span></a>
+      <a className="brand" href="#kezdolap" aria-label="Barber Shop kezdőlap" onClick={()=>setOpen(false)}><Logo/><span>Shop</span></a>
       <nav id="links" data-lenis-prevent={open||undefined}>{nav.map(([id,text])=><a key={id} href={'#'+id} onClick={()=>setOpen(false)}>{text}</a>)}
-      <a className="menuPhone" href={call}><Phone size={17}/> +36 30 388 3128</a></nav>
-      <a href={call} className="phone"><Phone size={16}/> <span>+36 30 388 3128</span></a>
+      <a className="menuPhone" href={call}><Phone size={17}/> +36 30 123 4567</a></nav>
+      <a href={call} className="phone"><Phone size={16}/> <span>+36 30 123 4567</span></a>
       <Book label="Foglalás" before={()=>setOpen(false)}/>
       <button ref={menu} className="hamb" aria-label={open?'Menü bezárása':'Menü megnyitása'} aria-expanded={open} aria-controls="links" onClick={()=>setOpen(!open)}><i/><i/></button>
     </div>
@@ -159,34 +156,34 @@ function Hero({radio,onTrack}:{radio:Ref<Player>,onTrack:(index:number)=>void}){
   function update(){
     const v=ref.current!
     setIntro(v.currentTime<4.8)
-    if(bar.current)bar.current.style.transform='scaleX('+(v.currentTime/(v.duration||24.2))+')'
+    if(bar.current)bar.current.style.transform='scaleX('+(v.currentTime/(v.duration||18.4))+')'
     if(clock.current)clock.current.textContent='00:'+num(Math.floor(v.currentTime))
   }
-  return <><section className="hero" id="kezdolap" aria-label="ICON Barber Shop">
+  return <><section className="hero" id="kezdolap" aria-label="Barber Shop">
     <div className="scene">
-      <video ref={ref} muted playsInline loop preload="auto" poster={media('gergo6.jpeg')} src={media('film.webm')} onTimeUpdate={update} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)}/>
-      <img fetchPriority="high" className={'cover '+(intro||failed?'on':'')} src={media('gergo6.jpeg')} alt="Gergő munkája, göndör haj finom átmenettel"/>
+      <video ref={ref} muted playsInline loop preload="auto" poster={media('hero-poster.jpg')} src={media('hero.webm')} onTimeUpdate={update} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)}/>
+      <img fetchPriority="high" className={'cover '+(intro||failed?'on':'')} src={media('hero-poster.jpg')} alt="Placeholder kép"/>
     </div>
     <div className="heroBody wrap">
       <div className="heroText">
-        <a className="location micro" href="#kapcsolat"><MapPin size={15}/>Orosháza</a>
-        <h1 aria-label="ICON Barber Shop"><Logo/><span>Barber Shop</span></h1>
+        <a className="location micro" href="#kapcsolat"><MapPin size={15}/>Város</a>
+        <h1 aria-label="Barber Shop"><Logo/><span>Shop</span></h1>
         <Book/>
       </div>
     </div>
     <div className="controls wrap">
-      <div className="rating"><strong>5,0</strong><span>{Array.from({length:5},(_,i)=><Star fill="currentColor" key={i} size={14}/>)}</span><small>581 értékelés</small></div>
+      <div className="rating"><strong>5,0</strong><span>{Array.from({length:5},(_,i)=><Star fill="currentColor" key={i} size={14}/>)}</span><small>120 értékelés</small></div>
       <a className="down" href="#arak" aria-label="Tovább az árlistához"><ArrowDown size={25}/></a>
       <div className="player">
         {!failed&&<>
         <button aria-label={playing?'Szünet':'Lejátszás'} onClick={()=>{const v=ref.current!;if(v.paused)v.play().catch(()=>{});else v.pause()}}>{playing?<Pause fill="currentColor" size={14}/>:<Play fill="currentColor" size={14}/>}</button>
-        <span ref={clock}>00:00</span><div className="track"><div ref={bar}/></div><span>00:24</span>
+        <span ref={clock}>00:00</span><div className="track"><div ref={bar}/></div><span>00:18</span>
         </>}
         <div className="eqSlot" ref={slot} aria-hidden="true"/>
       </div>
     </div>
   </section>
-  <audio ref={music} loop preload="none" src={media('icon-boom-bap.mp3')} onTimeUpdate={nowPlaying} onPlaying={()=>{setSound(true);nowPlaying()}} onPause={()=>{setSound(false);onTrack(-1)}} onError={()=>{setSound(false);onTrack(-1)}}/>
+  <audio ref={music} loop preload="none" src={media('radio.mp3')} onTimeUpdate={nowPlaying} onPlaying={()=>{setSound(true);nowPlaying()}} onPause={()=>{setSound(false);onTrack(-1)}} onError={()=>{setSound(false);onTrack(-1)}}/>
   <button ref={eq} aria-pressed={sound} aria-label={sound?'Hang kikapcsolása':'Hang bekapcsolása'} onClick={()=>toggle()} className={'eq '+(sound?'loud':'')}>{[1,2,3,4,5].map(i=><i key={i}/>)}</button>
   </>
 }
@@ -204,8 +201,8 @@ function Prices(){
   </section>
 }
 function Stats(){
-  return <section aria-label="Az ICON számokban" className="stats wrap">
-    {[[5,'Átlagpontszám'],[581,'Vendégértékelés'],[4,'Borbély']].map(([n,t])=><div key={t}>
+  return <section aria-label="A Barber Shop számokban" className="stats wrap">
+    {[[5,'Átlagpontszám'],[120,'Vendégértékelés'],[4,'Borbély']].map(([n,t])=><div key={t}>
       <strong data-count={n}>{n===5?'5,0':n}</strong><span className="micro">{t}</span>
     </div>)}
   </section>
@@ -253,10 +250,10 @@ function Showcase(){
   const work=works[active]||works[0]
   return <>
     <section className="section wrap" id="csapat">
-      <div className="micro tick rise">Az ICON csapata</div><h2 className="rise">Borbélyok</h2>
+      <div className="micro tick rise">A csapat</div><h2 className="rise">Borbélyok</h2>
       <div className="crew">{crew.map(b=><article key={b.id} className="rise">
         <a href="#munkak" onClick={()=>select(b.id)} aria-label={b.name+' munkái'} className={'portrait '+b.id}>
-          <img decoding="async" loading="lazy" src={media(b.id+'0.png')} alt={b.name}/><span><ArrowDown size={20}/></span>
+          <img decoding="async" loading="lazy" src={media(b.id+'-0.png')} alt={b.name}/><span><ArrowDown size={20}/></span>
         </a>
         <div className="role micro">{b.role}</div><h3>{b.name}</h3>
         <div className="score"><Star fill="currentColor" size={14}/>5,0 <span>({b.reviews} értékelés)</span></div>
@@ -291,27 +288,20 @@ function Showcase(){
   </>
 }
 function StudioMap(){
-  const [online,setOnline]=useState(navigator.onLine)
-  useEffect(()=>{
-    const update=()=>setOnline(navigator.onLine)
-    window.addEventListener('online',update)
-    window.addEventListener('offline',update)
-    return ()=>{window.removeEventListener('online',update);window.removeEventListener('offline',update)}
-  },[])
   return <section className="studioMap" aria-label="Megközelítés">
-    {online?<iframe title={'ICON Barber Shop – '+address} src={mapUrl} loading="lazy"
-      allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>:
-      <p>A térkép internetkapcsolattal érhető el.</p>}
+    <div className="mapPlaceholder" role="img" aria-label="Térkép placeholder">
+      <MapPin size={42}/><strong>Térkép helye</strong><span>{address}</span>
+    </div>
     <div className="mapAddress"><span><MapPin size={18}/>{address}</span>
-      <a className="textlink" href={route} target="_blank" rel="noreferrer">Útvonaltervezés <ArrowUpRight size={17}/></a>
+      <a className="textlink" href={route}>Útvonaltervezés <ArrowUpRight size={17}/></a>
     </div>
   </section>
 }
 function Contact({active,select}:{active:number,select:(index:number)=>void}){
   return <footer id="kapcsolat" className="wrap">
     <div className="contact section">
-      <div className="studio"><img decoding="async" loading="lazy" src={media('studio.jpg')} alt="Az orosházi ICON szalon belülről"/></div>
-      <div><div className="micro tick rise">Kapcsolat</div><h2 className="rise">Orosháza</h2>
+      <div className="studio"><img decoding="async" loading="lazy" src={media('studio.jpg')} alt="Placeholder szalon kép"/></div>
+      <div><div className="micro tick rise">Kapcsolat</div><h2 className="rise">Város</h2>
         <div className="textlink address">{address}</div>
         <div className="hours">
           <h3>Nyitvatartás</h3>
@@ -319,13 +309,13 @@ function Contact({active,select}:{active:number,select:(index:number)=>void}){
           <div>Péntek – szombat <span>09:30 – 20:30</span></div>
           <div>Vasárnap <span>08:00 – 21:00</span></div>
         </div>
-        <div className="contactLinks"><a href={call}>+36 30 388 3128</a><a href="mailto:roland.szarka26@gmail.com">roland.szarka26@gmail.com</a></div>
+        <div className="contactLinks"><a href={call}>+36 30 123 4567</a><a href="mailto:hello@example.com">hello@example.com</a></div>
         <Book/>
       </div>
     </div>
     <StudioMap/>
     <details className="credits">
-      <summary>ICON Radio · {active<0?tracks.length+' szám':tracks[active].title}</summary>
+      <summary>Barber Radio · {active<0?tracks.length+' szám':tracks[active].title}</summary>
       <ol>{tracks.map(({artist,title,start,url},i)=><li key={url}>
         <button aria-pressed={i===active} aria-label={title+(i===active?' szüneteltetése':' lejátszása')} onClick={()=>select(i)}>
           {i===active?<Pause size={15}/>:<Play size={15}/>}<span>{Math.floor(start/60)}:{num(Math.floor(start%60))}</span>
@@ -335,7 +325,7 @@ function Contact({active,select}:{active:number,select:(index:number)=>void}){
       </li>)}</ol>
       <p>Night City és Bap Boom · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a><br/>Freestyle Old School · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0 1.0</a><br/>Rövidített, egymásba kevert részletek, igazított hangerővel, tempóval és hangmagassággal.</p>
     </details>
-    <div className="bottom"><span>© ICON Barber Shop</span><a href={social} target="_blank" rel="noreferrer"><Facebook size={15}/> Facebook</a><a href="#kezdolap" aria-label="Vissza az oldal tetejére"><ArrowUp size={23}/></a></div>
+    <div className="bottom"><span>© Barber Shop</span><a href={social}><Facebook size={15}/> Facebook</a><a href="#kezdolap" aria-label="Vissza az oldal tetejére"><ArrowUp size={23}/></a></div>
   </footer>
 }
 export default function App(){

@@ -1,17 +1,17 @@
-// ICON Barber Shop booking backend, Neon Function (Node.js 24).
+// Barber Shop booking backend, Neon Function (Node.js 24).
 // POST /bookings  -> validate, save to Neon Postgres, send confirmation email via Brevo (Resend fallback).
 // GET  /health    -> liveness check.
-// GET  /availability?barber=gergo&date=2026-12-20 -> booked ranges that day.
+// GET  /availability?barber=barber1&date=2026-12-20 -> booked ranges that day.
 import pg from 'pg'
 
 const {Pool} = pg
 const pool = new Pool({connectionString: process.env.DATABASE_URL})
 
 const BARBERS: Record<string, string> = {
-  roland: 'Roland',
-  marko: 'Márkó',
-  gergo: 'Gergő',
-  roli: 'Roli',
+  barber1: 'Borbély 1',
+  barber2: 'Borbély 2',
+  barber3: 'Borbély 3',
+  barber4: 'Borbély 4',
 }
 // Mirrors src/demoSlots.ts offers: [minutes, priceHuf]
 const SERVICES: Array<[string, number, number]> = [
@@ -24,8 +24,8 @@ const SERVICES: Array<[string, number, number]> = [
 ]
 function offer(service: number, barber: string) {
   if (!SERVICES[service]) return null
-  if (barber === 'marko' && service === 3) return null
-  if (barber === 'roli' && service === 4) return null
+  if (barber === 'barber2' && service === 3) return null
+  if (barber === 'barber4' && service === 4) return null
   const [title, minutes, price] = SERVICES[service]
   return {title, minutes, price}
 }
@@ -33,7 +33,7 @@ function offer(service: number, barber: string) {
 function hours(dateStr: string, barber: string): [number, number] {
   const dow = new Date(dateStr + 'T00:00:00Z').getUTCDay()
   if (dow === 0) return [480, 1260]
-  if (barber === 'roland') return [570, 1080]
+  if (barber === 'barber1') return [570, 1080]
   if (dow >= 5) return [570, 1230]
   return [540, 1200]
 }
@@ -95,7 +95,7 @@ async function sendConfirmation(b: {
   const brevoKey = process.env.BREVO_API_KEY
   const resendKey = process.env.RESEND_API_KEY
   if (!brevoKey && !resendKey) return 'skipped-no-email-key'
-  const fromName = process.env.EMAIL_FROM_NAME || 'ICON Booking Demo'
+  const fromName = process.env.EMAIL_FROM_NAME || 'Barber Shop Demo'
   const fromEmail = process.env.EMAIL_FROM_ADDRESS || 'frszoltan21@gmail.com'
   const from = process.env.EMAIL_FROM || `${fromName} <${fromEmail}>`
   const dateHu = new Date(b.date + 'T00:00:00Z').toLocaleDateString('hu-HU', {
@@ -103,26 +103,23 @@ async function sendConfirmation(b: {
   })
   // Email design mirrors the live site but is dark end to end: Gmail dark
   // mode inverts light sections, so there is no paper/white part. The hero
-  // is one composited img (public/icon/hero-email-v4.jpg): the studio photo
-  // cropped from its middle downwards (chair and floor), darkened, with the
-  // website logo centered on top of it. Gmail drops CSS background images,
-  // so photo-behind-logo only works baked into a single image. No marquee
-  // tape (removed on request). Layout is fluid: full width on phones,
-  // max-width centered on tablet and desktop, media queries shrink the
-  // headline and the time so 12:00 - 13:00 never wraps to two lines.
-  // The logo is the website's own Logo() component from src/App.tsx on main,
-  // paths copied verbatim into public/icon/logo.svg. The email image
-  // (public/icon/logo-email-v2.png) is that exact SVG rendered to PNG with
-  // the site's hero lockup, BARBER SHOP justified under the full logo width
-  // (h1 span in src/index.css), because Gmail and Outlook block SVG in email.
-  const site = 'https://orbkodolas.github.io/iconbarbershop'
-  const logoPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/main/public/icon/logo-email-v2.png'
-  const heroPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/main/public/icon/hero-email-v4.jpg'
+  // is one composited placeholder img (public/media/hero-email.jpg):
+  // abstract studio placeholder, darkened, with the neutral BARBER SHOP
+  // logo centered on top of it. Gmail drops CSS background images, so
+  // photo-behind-logo only works baked into a single image. Layout is
+  // fluid: full width on phones, max-width centered on tablet and
+  // desktop, media queries shrink the headline and the time so
+  // 12:00 - 13:00 never wraps to two lines. The email logo image
+  // (public/media/logo-email.png) is a PNG because Gmail and Outlook
+  // block SVG in email.
+  const site = 'https://orbkodolas.github.io/barbershop-demo'
+  const logoPng = 'https://raw.githubusercontent.com/orbkodolas/barbershop-demo/main/public/media/logo-email.png'
+  const heroPng = 'https://raw.githubusercontent.com/orbkodolas/barbershop-demo/main/public/media/hero-email.jpg'
   const head = "'Oswald','Arial Narrow',Impact,Arial,sans-serif"
   const body = "'Manrope',Arial,Helvetica,sans-serif"
   const html = `<!doctype html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>ICON Booking Demo</title>
+<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>Barber Shop Demo</title>
 <style>
 html,body{margin:0!important;padding:0!important;width:100%!important}
 img{border:0;height:auto;line-height:100%;outline:none;text-decoration:none}
@@ -153,7 +150,7 @@ table{border-collapse:collapse!important}
 <!-- HERO: one composited image, studio photo (bottom half) darkened with
      the website logo centered on it, full bleed edge to edge. -->
 <tr><td bgcolor="#101010" style="background-color:#101010;padding:0;font-size:0;line-height:0">
-<img class="fluid" src="${heroPng}" width="640" alt="ICON Barber Shop, Male Hairdressing and Barbering, Orosh&aacute;za" style="display:block;width:100%;max-width:100%;height:auto;border:0;background-color:#101010;color:#ffffff;font-family:${head};font-size:40px;font-weight:700;letter-spacing:4px;text-align:center">
+<img class="fluid" src="${heroPng}" width="640" alt="Barber Shop, Male Hairdressing and Barbering" style="display:block;width:100%;max-width:100%;height:auto;border:0;background-color:#101010;color:#ffffff;font-family:${head};font-size:40px;font-weight:700;letter-spacing:4px;text-align:center">
 </td></tr>
 
 <!-- CONFIRMATION: dark section on purpose. Gmail dark mode inverts light
@@ -188,7 +185,7 @@ table{border-collapse:collapse!important}
      size and tight letter-spacing. -->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 <tr>
-<td width="74" valign="middle"><img src="https://raw.githubusercontent.com/orbkodolas/iconbarbershop/main/public/icon/${b.barberId}-email-color-v1.png" width="74" height="74" alt="${esc(b.barberName)}" style="display:block;width:74px;height:74px;border-radius:50%;border:0;background-color:#222222"></td>
+<td width="74" valign="middle"><img src="https://raw.githubusercontent.com/orbkodolas/barbershop-demo/main/public/media/${b.barberId}-email.png" width="74" height="74" alt="${esc(b.barberName)}" style="display:block;width:74px;height:74px;border-radius:50%;border:0;background-color:#222222"></td>
 <td valign="middle" style="padding-left:16px">
 <div style="font-family:'Manrope',Arial,sans-serif;font-size:9px;line-height:1.2;font-weight:300;letter-spacing:1px;text-transform:uppercase;color:#aaaaaa;margin-bottom:7px">Borb&eacute;lyod</div>
 <div class="barber" style="font-family:${head};font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-1px;text-transform:uppercase;color:#ffffff">${esc(b.barberName)}</div>
@@ -224,15 +221,15 @@ table{border-collapse:collapse!important}
 
 <!-- FOOTER -->
 <tr><td class="pad" bgcolor="#101010" style="background-color:#101010;padding:32px 28px;border-top:1px solid #333333">
-<img src="${logoPng}" width="120" alt="ICON Barber Shop" style="display:block;width:120px;height:auto;border:0;color:#ffffff;font-family:${head};font-size:26px;font-weight:700;letter-spacing:3px">
-<p style="margin:22px 0 4px;font-size:14px;line-height:1.6;color:#cccccc">5900 Orosh&aacute;za, Kossuth Lajos utca 28.<br>+36 30 388 3128</p>
-<p style="margin:14px 0 0;font-size:11px;font-weight:700;letter-spacing:3px;color:#888888">ICON BOOKING DEMO &middot; DEM&Oacute; LEV&Eacute;L</p>
+<img src="${logoPng}" width="120" alt="Barber Shop" style="display:block;width:120px;height:auto;border:0;color:#ffffff;font-family:${head};font-size:26px;font-weight:700;letter-spacing:3px">
+<p style="margin:22px 0 4px;font-size:14px;line-height:1.6;color:#cccccc">1234 V&aacute;ros, P&eacute;lda utca 1.<br>+36 30 123 4567</p>
+<p style="margin:14px 0 0;font-size:11px;font-weight:700;letter-spacing:3px;color:#888888">BARBER SHOP DEMO &middot; DEM&Oacute; LEV&Eacute;L</p>
 </td></tr>
 
 </table>
 </td></tr></table>
 </body></html>`
-  const subject = `ICON Booking Demo, időpont visszaigazolás: ${dateHu} ${time(b.minute)}`
+  const subject = `Barber Shop Demo, időpont visszaigazolás: ${dateHu} ${time(b.minute)}`
   if (brevoKey) {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -342,7 +339,7 @@ export default {
     const url = new URL(req.url)
     if (req.method === 'OPTIONS') return new Response(null, {status: 204, headers: cors(req)})
     try {
-      if (url.pathname.endsWith('/health')) return json(req, 200, {ok: true, service: 'icon-booking'})
+      if (url.pathname.endsWith('/health')) return json(req, 200, {ok: true, service: 'barber-booking'})
       if (url.pathname.endsWith('/availability') && req.method === 'GET') return await availability(req, url)
       if (req.method === 'POST') return await createBooking(req)
       return json(req, 404, {error: 'Nem található.'})
