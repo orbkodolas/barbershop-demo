@@ -95,7 +95,7 @@ async function sendConfirmation(b: {
   const brevoKey = process.env.BREVO_API_KEY
   const resendKey = process.env.RESEND_API_KEY
   if (!brevoKey && !resendKey) return 'skipped-no-email-key'
-  const fromName = process.env.EMAIL_FROM_NAME || 'ICON Booking'
+  const fromName = process.env.EMAIL_FROM_NAME || 'ICON Booking Demo'
   const fromEmail = process.env.EMAIL_FROM_ADDRESS || 'frszoltan21@gmail.com'
   const from = process.env.EMAIL_FROM || `${fromName} <${fromEmail}>`
   const dateHu = new Date(b.date + 'T00:00:00Z').toLocaleDateString('hu-HU', {
@@ -105,13 +105,14 @@ async function sendConfirmation(b: {
     <h1 style="letter-spacing:4px">ICON</h1>
     <p>Szia ${esc(b.name)}!</p>
     <p>Az időpontodat lefoglaltuk.</p>
+    <p><strong>Ez demó foglalás, valós időpont nem jött létre.</strong></p>
     <p><strong>${esc(b.serviceTitle)}</strong><br>
     Borbély: ${esc(b.barberName)}<br>
     Időpont: ${dateHu}, ${time(b.minute)} – ${time(b.minute + b.minutes)}<br>
     Ár: ${b.price.toLocaleString('hu-HU')} Ft<br>
     Cím: 5900 Orosháza, Kossuth Lajos utca 28.</p>
     <p>Várunk szeretettel!<br>ICON Barber Shop</p></div>`
-  const subject = `ICON Barber Shop, időpont visszaigazolás: ${dateHu} ${time(b.minute)}`
+  const subject = `ICON Booking Demo, időpont visszaigazolás: ${dateHu} ${time(b.minute)}`
   if (brevoKey) {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',

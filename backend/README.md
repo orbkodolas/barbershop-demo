@@ -7,7 +7,7 @@ Neon Function, Node.js 24, Neon PostgreSQL, Brevo e-mail visszaigazolás (Resend
 A weboldal Lefoglalom gombja POST kérést küld a booking funkcióra.
 A funkció ellenőrzi az adatokat, elmenti a foglalást a Neon adatbázisba,
 a dupla foglalást adatbázis szintű kizárás akadályozza meg, majd
-visszaigazoló e-mailt küld a foglalónak Brevón keresztül. Küldő név: ICON Booking, küldő cím: a Brevóban hitelesített frszoltan21@gmail.com. Saját domain nem kell a demóhoz, a Brevo ingyenes csomagja napi 300 levelet enged.
+visszaigazoló e-mailt küld a foglalónak Brevón keresztül. Küldő név: ICON Booking Demo, küldő cím: a Brevóban hitelesített frszoltan21@gmail.com. Saját domain nem kell a demóhoz, a Brevo ingyenes csomagja napi 300 levelet enged.
 
 Végpontok:
 
