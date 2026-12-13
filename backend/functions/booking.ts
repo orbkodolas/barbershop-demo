@@ -222,7 +222,7 @@ table{border-collapse:collapse!important}
 <!-- FOOTER -->
 <tr><td class="pad" bgcolor="#101010" style="background-color:#101010;padding:32px 28px;border-top:1px solid #333333">
 <img src="${logoPng}" width="120" alt="Barber Shop" style="display:block;width:120px;height:auto;border:0;color:#ffffff;font-family:${head};font-size:26px;font-weight:700;letter-spacing:3px">
-<p style="margin:22px 0 4px;font-size:14px;line-height:1.6;color:#cccccc">1181 Budapest, Example utca 1. (XVIII. ker&uuml;let)<br>+36 30 123 4567</p>
+<p style="margin:22px 0 4px;font-size:14px;line-height:1.6;color:#cccccc">1171 Budapest, Example utca 1. (XVII. ker&uuml;let)<br>+36 30 123 4567</p>
 <p style="margin:14px 0 0;font-size:11px;font-weight:700;letter-spacing:3px;color:#888888">BARBER SHOP DEMO &middot; DEM&Oacute; LEV&Eacute;L</p>
 </td></tr>
 

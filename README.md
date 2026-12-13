@@ -1,4 +1,4 @@
-# Barber Shop · Budapest, XVIII. kerület
+# Barber Shop · Budapest, XVII. kerület
 
 [Weboldal](https://orbkodolas.github.io/barbershop-demo/)
 

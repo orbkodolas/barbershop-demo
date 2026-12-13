@@ -166,7 +166,7 @@ function Hero({radio,onTrack}:{radio:Ref<Player>,onTrack:(index:number)=>void}){
     </div>
     <div className="heroBody wrap">
       <div className="heroText">
-        <a className="location micro" href="#kapcsolat"><MapPin size={15}/>Budapest, XVIII. kerület</a>
+        <a className="location micro" href="#kapcsolat"><MapPin size={15}/>Budapest, XVII. kerület</a>
         <h1 aria-label="Barber Shop"><Logo/><span>Shop</span></h1>
         <Book/>
       </div>

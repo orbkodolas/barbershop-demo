@@ -1,9 +1,13 @@
 # Media credits
 
 All barber photos and the hero video are free stock media from Pexels
-(Pexels License, free to use). Downloaded into `public/media/`, cropped and
-compressed to the site layout. No attribution is required by the license;
-sources are listed here for traceability.
+(Pexels License, free to use). Downloaded into `public/media/`, cropped,
+compressed and colour-graded to one urban barbershop look. No attribution
+is required by the license; sources are listed here for traceability.
+
+Four male barbers, each from one coherent modern city salon series:
+dark mirrors and striped cape, dark brick and black cape, modern grey
+salon and black cape, brick salon with striped cape.
 
 ## Hero video
 
@@ -16,10 +20,7 @@ sources are listed here for traceability.
 Gallery, portraits, studio and email images are cropped from these Pexels
 photos (photo ID in the URL):
 
-4422102, 4351727, 3105409, 32351053, 2420280, 13138585, 33448213,
-7697232, 11139533, 3356174, 3037215, 5853391, 4625617, 12164648,
-7697329, 3998415, 897262, 7518732, 7697679, 5853394, 3998428, 8867401,
-7518745, 1319461, 7518746, 8867538, 3998421, 2881253, 3998403
+3998393, 3998404, 3998412, 3998415, 3998420, 4625623, 4625625, 4625627, 4625628, 4625631, 4625633, 4625645, 4625648, 4625649, 7518729, 7518731, 7518732, 7518734, 7518735, 7518736, 7518738, 7518739, 7518740, 7518742, 7518744, 7518746, 7518751, 32351048, 32351049, 32351051, 32351053, 32351054, 32351055, 32351057, 32351058
 
 Each source page: `https://www.pexels.com/photo/<id>/`
 

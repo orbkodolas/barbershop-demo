@@ -1,7 +1,7 @@
 export const route='#kapcsolat'
 export const local=(window as Window & {placeholderMedia?:Record<string,string>}).placeholderMedia
 export const media=(key:string)=>local?.[key]??'./media/'+key
-export const address='1181 Budapest, Example utca 1. (XVIII. kerület)'
+export const address='1171 Budapest, Example utca 1. (XVII. kerület)'
 export const crew=[
   {id:'barber1',name:'Dávid',role:'Master barber',reviews:120,works:[1,2,3,4]},
   {id:'barber2',name:'Zoli',role:'Master barber',reviews:118,works:[1,2,3,4,5,6,7,8]},
