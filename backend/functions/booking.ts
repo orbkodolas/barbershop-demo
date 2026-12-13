@@ -173,12 +173,20 @@ table{border-collapse:collapse!important}
 <div class="time" style="font-family:${head};font-size:46px;line-height:1.15;font-weight:550;letter-spacing:-2px;color:#ffffff;white-space:nowrap">${time(b.minute)}<span style="color:#999999">&nbsp;&ndash;&nbsp;</span>${time(b.minute + b.minutes)}</div>
 <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#d4d4d4">${esc(b.serviceTitle)} &middot; ${b.minutes} perc</div>
 </td></tr>
-<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:18px 24px">
+<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:0 24px"><div style="border-top:1px dashed #555555;font-size:0;line-height:0">&nbsp;</div></td></tr>
+<tr><td class="tpad" bgcolor="#1e1e1e" style="background-color:#1e1e1e;padding:18px 24px 20px">
+<!-- Section label like the site (.micro.tick): 30px rule, 12px gap, 11px
+     uppercase letter-spaced, above the barber photo, full width. -->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td width="30" valign="middle" style="width:30px"><div style="width:30px;height:1px;background-color:#aaaaaa;font-size:0;line-height:0">&nbsp;</div></td>
+<td valign="middle" style="padding-left:12px;font-size:11px;font-weight:700;letter-spacing:2.3px;text-transform:uppercase;color:#aaaaaa">Borb&eacute;lyod</td>
+</tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px">
 <tr>
 <td width="74" valign="middle"><img src="${site}/icon/${b.barberId}0.png" width="74" height="74" alt="${esc(b.barberName)}" style="display:block;width:74px;height:74px;border-radius:50%;border:0;background-color:#222222"></td>
 <td valign="middle" style="padding-left:16px">
-<div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#aaaaaa">Borb&eacute;lyod</div>
 <div class="barber" style="font-family:${head};font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-1px;text-transform:uppercase;color:#ffffff">${esc(b.barberName)}</div>
 </td>
 </tr>
