@@ -103,10 +103,13 @@ async function sendConfirmation(b: {
   })
   // Email design mirrors the live site: ink #101010, paper #f0f0ee, Oswald-style
   // uppercase headings, hero photo, marquee tape and the white appointment ticket.
-  // The logo is the site's exact SVG (public/icon/logo.svg) rendered to PNG
-  // (public/icon/logo-email.png), because Gmail and Outlook block SVG in email.
+  // The logo is the website's own Logo() component from src/App.tsx on main,
+  // paths copied verbatim into public/icon/logo.svg. The email image
+  // (public/icon/logo-email-v2.png) is that exact SVG rendered to PNG with
+  // the site's hero lockup, BARBER SHOP justified under the full logo width
+  // (h1 span in src/index.css), because Gmail and Outlook block SVG in email.
   const site = 'https://orbkodolas.github.io/iconbarbershop'
-  const logoPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/backend-neon-booking/public/icon/logo-email.png'
+  const logoPng = 'https://raw.githubusercontent.com/orbkodolas/iconbarbershop/backend-neon-booking/public/icon/logo-email-v2.png'
   const head = "'Oswald','Arial Narrow',Impact,Arial,sans-serif"
   const body = "'Manrope',Arial,Helvetica,sans-serif"
   const html = `<!doctype html>
@@ -127,8 +130,7 @@ async function sendConfirmation(b: {
 </tr>
 </table>
 <div style="margin-top:64px;width:330px;max-width:88%">
-<img src="${logoPng}" width="330" alt="ICON" style="display:block;width:100%;max-width:330px;height:auto;border:0;color:#ffffff;font-family:${head};font-size:64px;font-weight:700;letter-spacing:6px">
-<div style="margin-top:10px;font-size:15px;font-weight:700;letter-spacing:12px;color:#ffffff;text-transform:uppercase">Barber&nbsp;Shop</div>
+<img src="${logoPng}" width="330" alt="ICON Barber Shop" style="display:block;width:100%;max-width:330px;height:auto;border:0;color:#ffffff;font-family:${head};font-size:64px;font-weight:700;letter-spacing:6px">
 </div>
 <div style="margin-top:34px;font-size:11px;font-weight:700;letter-spacing:3px;color:#d8d8d8">MALE HAIRDRESSING &amp; BARBERING</div>
 </td></tr>
@@ -182,8 +184,7 @@ async function sendConfirmation(b: {
 
 <!-- FOOTER, like the site bottom bar -->
 <tr><td style="background:#101010;padding:34px;border-top:1px solid #ffffff2e">
-<img src="${logoPng}" width="120" alt="ICON" style="display:block;width:120px;height:auto;border:0;color:#ffffff;font-family:${head};font-size:26px;font-weight:700;letter-spacing:3px">
-<div style="margin-top:8px;font-size:9px;font-weight:700;letter-spacing:5px;color:#ffffff;text-transform:uppercase">Barber Shop</div>
+<img src="${logoPng}" width="120" alt="ICON Barber Shop" style="display:block;width:120px;height:auto;border:0;color:#ffffff;font-family:${head};font-size:26px;font-weight:700;letter-spacing:3px">
 <p style="margin:22px 0 4px;font-size:14px;line-height:1.6;color:#cccccc">5900 Orosh&aacute;za, Kossuth Lajos utca 28.<br>+36 30 388 3128</p>
 <p style="margin:14px 0 0;font-size:11px;font-weight:700;letter-spacing:3px;color:#777777">ICON BOOKING DEMO &middot; DEM&Oacute; LEV&Eacute;L</p>
 </td></tr>
